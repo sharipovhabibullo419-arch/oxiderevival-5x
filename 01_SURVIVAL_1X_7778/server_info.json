@@ -1,0 +1,11 @@
+{
+  "mode_id": "survival_1x",
+  "name": "[GLOBAL] REVOKED SURVIVAL 1X",
+  "port": 7778,
+  "client_version": 369744028,
+  "rate": 1,
+  "anticheat_mode": "full",
+  "unlocks": "locked",
+  "fun_coins": null,
+  "pvp": false
+}

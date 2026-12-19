@@ -1,0 +1,26 @@
+{
+  "coins_100": {
+    "title": "100 игровых монет",
+    "description": "100 монет игрового сервера, начисление по PlayFab ID",
+    "stars": 0,
+    "kind": "coins",
+    "value": "coins",
+    "amount": 100
+  },
+  "wood_100": {
+    "title": "100 дерева",
+    "description": "100 единиц ресурса дерево",
+    "stars": 0,
+    "kind": "item",
+    "value": "wood",
+    "amount": 100
+  },
+  "donate_all": {
+    "title": "Донат-доступ",
+    "description": "Доступ ко всем донат-возможностям",
+    "stars": 0,
+    "kind": "donate",
+    "value": "*",
+    "amount": 1
+  }
+}

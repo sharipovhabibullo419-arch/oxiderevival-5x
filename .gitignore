@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+logs/
+backups/
+playfab_secret.txt
+*.log

@@ -1,0 +1,3 @@
+Systemd-служба: revoked-1x.service
+Меню: restart / off / on / log, затем номер сервера.
+Установка: bash /home/opc/SERVERREVOKE/install_services.sh

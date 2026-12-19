@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+backups/
+*.log
+*.log.*
+.playwright-cli/

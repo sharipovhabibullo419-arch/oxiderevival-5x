@@ -1,0 +1,10 @@
+[GLOBAL] REVOKED SURVIVAL 1X
+
+Папка: 01_SURVIVAL_1X_7778
+Порт: 7778
+Версия клиента: 369744028
+Рейты: 1x (server_rates.json -> gather)
+Античит: full
+Раздельные мир, инвентарь, лог и сохранения.
+Общая БД проходок: ../telegram_grants.sqlite3 (либо ../00_SHARED_ACCESS/telegram_grants.sqlite3).
+Запуск: bash START_SERVER.sh

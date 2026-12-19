@@ -1,0 +1,62 @@
+{
+  "public_ip": "127.0.0.1",
+  "shared_db": "telegram_grants.sqlite3",
+  "server_list_ttl_seconds": 90,
+  "modes": [
+    {
+      "id": "survival_1x",
+      "port": 7778,
+      "name": "OxideRevival 5X",
+      "rate": 1,
+      "anticheat_mode": "full",
+      "client_version": 369744028,
+      "unlocks": "locked",
+      "fun_coins": null,
+      "pvp": false
+    },
+    {
+      "id": "survival_3x",
+      "port": 7777,
+      "name": "OxideRevival 5X · HVH",
+      "rate": 3,
+      "anticheat_mode": "movement",
+      "client_version": 1337,
+      "unlocks": "locked",
+      "fun_coins": null,
+      "pvp": false
+    },
+    {
+      "id": "fun_clean",
+      "port": 7779,
+      "name": "OxideRevival 5X · FUN",
+      "rate": 1,
+      "anticheat_mode": "full",
+      "client_version": 369744028,
+      "unlocks": "all",
+      "fun_coins": 999999,
+      "pvp": false
+    },
+    {
+      "id": "fun_hvh",
+      "port": 7771,
+      "name": "OxideRevival 5X · FUN HVH",
+      "rate": 1,
+      "anticheat_mode": "movement",
+      "client_version": 1337,
+      "unlocks": "all",
+      "fun_coins": 999999,
+      "pvp": false
+    },
+    {
+      "id": "pvp",
+      "port": 7717,
+      "name": "OxideRevival 5X · PVP",
+      "rate": 1,
+      "anticheat_mode": "full",
+      "client_version": 369744028,
+      "unlocks": "locked",
+      "fun_coins": null,
+      "pvp": true
+    }
+  ]
+}
