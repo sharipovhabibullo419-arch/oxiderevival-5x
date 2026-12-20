@@ -40,7 +40,7 @@ STATE="players.json world_save.json world_save.json.bak structures.json identiti
        wipe.json teams.json kit_cooldowns.json anticheat_spawn_reset.json bans.json
        roles.json donors.json skins_users.json tg_moderators.json privileges.json
        tg_shop.json server_rates.json wall_points.json lootbox.json spawns.json
-       zones_override.json moderation_audit.jsonl"
+       zones_override.json moderation_audit.jsonl names.json"
 
 [ -d "$IMAGE_DIR" ] || IMAGE_DIR="$DIR"   # локальный запуск без Docker: образ = сам каталог
 mkdir -p "$DIR"
