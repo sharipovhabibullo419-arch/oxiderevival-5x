@@ -1498,9 +1498,9 @@ class SrvPart2:
                 self.remove_animal(nid)
 
     def animal_tick(self, dt=0.1):
-        """Compatibility mode: keep authoritative animals stationary until a
-        verified position update exists. Never respawn living replicas to move."""
-        for nid, state in self.animals.items():
-            if state.pop('_moving', False):
-                self.animal_anim(nid, False)
-            state['_speed'] = 0.0
+        """Server wildlife AI: roam, chase, melee attacks (see animal_ai.py)."""
+        import animal_ai
+        try:
+            animal_ai.tick(self, dt)
+        except Exception:
+            LOG.exception('ANIMAL AI tick failed')

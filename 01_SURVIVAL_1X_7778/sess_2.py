@@ -2895,10 +2895,8 @@ class SessPart2:
                 delivered, failed = self.server.broadcast_chat(sender, shown)
                 elapsed_ms = (time.perf_counter() - chat_started) * 1000.0
                 now_chat = time.monotonic()
-                if elapsed_ms >= 100 or now_chat - getattr(self, '_chat_flow_log_at', -1e9) >= 5:
-                    self._chat_flow_log_at = now_chat
-                    LOG.info('CHAT FLOW netId=%s accepted=%s failed=%s handler_ms=%.1f',
-                             self.net_id, delivered, failed, elapsed_ms)
+                LOG.info('CHAT FLOW netId=%s accepted=%s failed=%s handler_ms=%.1f text_len=%s',
+                         self.net_id, delivered, failed, elapsed_ms, len(text))
                 if failed:
                     LOG.warning('CHAT sender=%s recipients=%s enqueue_errors=%s', self.net_id, delivered, failed)
         elif method == 'CmdSendCommand':

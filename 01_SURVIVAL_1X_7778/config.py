@@ -501,7 +501,9 @@ ANIMAL_DESPAWN_DIST = 220.0    # пропадают, если все игрок�
 ANIMAL_MIN_HEIGHT = 1.0        # ниже этой высоты рельефа (вода) не спавним
 # Животные расставляются на старте как руды (пропорционально числу деревьев, чуть меньше руд), стоят на месте и не бьют
 ANIMAL_ROAM = True  # REVOKED scene animal movement patch
-ANIMAL_ATTACK_PLAYERS = False  # Peaceful wildlife: no animal damage to players.
+ANIMAL_ATTACK_PLAYERS = True   # wildlife attacks players
+ANIMAL_DAMAGE = {'bear': 30.0, 'boar': 20.0, 'deer': 0.0}   # HP per hit
+ANIMAL_AI_ENABLED = True
             # True - старое поведение: ходят, нападают, спавнятся/пропадают вокруг игроков
 ANIMAL_SEED = 55021
 ANIMAL_PER_TREE = {'boar': 0.10, 'deer': 0.08, 'bear': 0.04}   # руды: 0.40/0.15/0.12
