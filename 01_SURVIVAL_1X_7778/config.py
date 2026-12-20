@@ -804,6 +804,9 @@ DRIVER_RELAY_MOVE = False    # True: сервер сам двигает копи
 
 
 # --- Версия клиента: если версия из LoginMsg не совпадает - кик с сообщением об обновлении ---
+# TODO(distribution): PROVERKA APK hammaga tarqalgach (2-3 kun), quyidagini
+#   client_vers = 20261219    # eski (modsiz) APK bloklanadi
+# ga almashtirish kerak - bu egasining alohida qarori.
 client_vers = (369744028, 20261219)  # REVOKED: matching client mode
 CLIENT_VERS_MSG = 'Вышло обновление, скачайте актуальную версию'
 
