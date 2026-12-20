@@ -516,9 +516,6 @@ class SrvPart2:
                     LOG.info('FURNACE netId=%s off: выход полон', cid)
                 else:
                     st['prog'] -= SMELT_TIME
-                    coal = self.charcoal_item() if self.is_ore(inp.name) else None
-                    if coal:
-                        self.furnace_put(slots, coal, ORE_CHARCOAL_BONUS, touched)   # уголь за руду
                     inp.amount -= 1
                     if inp.amount <= 0:
                         del slots[FURNACE_INPUT_SLOT]

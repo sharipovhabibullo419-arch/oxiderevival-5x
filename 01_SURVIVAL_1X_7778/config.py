@@ -466,9 +466,9 @@ FURNACE_FUEL = {'log': 10.0}                  # предмет -> секунд �
 SMELT_TIME = 3.0                              # секунд на одну единицу
 SMELT_RECIPES = {'metal.ore': 'metal.fragment', 'sulfur.ore': 'sulfur', 'hq.metal.ore': 'hq.metal'}   # raw.X -> cooked.X подбирается само
 # --- Уголь: дерево плавится в уголь; при плавке любой руды (имя заканчивается на .ore) дополнительно даётся уголь ---
-SMELT_TO_CHARCOAL = ('log', 'wood')           # что плавится в уголь (1 шт -> 1 уголь)
-CHARCOAL_KEYS = ('charcoal', 'coal')          # как может называться уголь в списке предметов клиента
-ORE_CHARCOAL_BONUS = 2                        # угля за каждую расплавленную единицу руды
+SMELT_TO_CHARCOAL = ()           # что плавится в уголь (1 шт -> 1 уголь)
+CHARCOAL_KEYS = ('charcoal',)          # как может называться уголь в списке предметов клиента
+ORE_CHARCOAL_BONUS = 0                        # угля за каждую расплавленную единицу руды
 # Анимация печки: SyncVar-флаг "горит" компонента SmeltingStation (EntityStateMessage). Номер бита в маске SyncVar
 # подбирается на живом клиенте командой /furnacebit <n> (0 - первый SyncVar компонента). None/False - не слать.
 FURNACE_ANIM_SYNC = True

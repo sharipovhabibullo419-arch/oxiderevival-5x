@@ -49,6 +49,11 @@ def main():
     try:
         if args.restart_file.exists():
             args.restart_file.unlink()
+        try:
+            import coal_purge
+            coal_purge.purge_all(HERE)
+        except Exception:
+            LOG.exception('COAL purge failed')
         server = Server(args.spawn, persistence_path=HERE/'players.json')
         async def run():
             task = asyncio.create_task(server.serve(args.host, args.port))

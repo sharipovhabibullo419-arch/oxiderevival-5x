@@ -40,18 +40,6 @@
       "durability": -1,
       "ammo": -1
     },
-    "coal": {
-      "id": 3,
-      "stack": 1000,
-      "category": "Resource",
-      "craftable": false,
-      "blueprint": false,
-      "store": false,
-      "duration": 1,
-      "requirements": {},
-      "durability": -1,
-      "ammo": -1
-    },
     "stone": {
       "id": 4,
       "stack": 1000,

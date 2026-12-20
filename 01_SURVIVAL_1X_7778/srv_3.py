@@ -2028,9 +2028,12 @@ class SrvPart3:
         name = self.canonical_item('pumpkin')
         if world is None or name is None:
             return 0
-        bad = ('head', 'icon', 'hat', 'candy', 'seed', 'grow')
+        bad = ('head', 'icon', 'hat', 'candy', 'seed', 'grow', 'halloween', 'bucket', 'trick')
         cands = sorted(p for p in world.pieces if 'pumpkin' in p.lower() and not any(b in p.lower() for b in bad))
-        prefab = next((p for p in cands if 'pickup' in p.lower()), None) or (cands[0] if cands else None)
+        # Use the normal pumpkin plant prefab, never the halloween bucket
+        prefab = next((p for p in cands if 'plants/pumpkin' in p.lower()), None) \
+            or next((p for p in cands if 'pickup' in p.lower()), None) \
+            or (cands[0] if cands else None)
         if not getattr(self, '_pumpkin_logged', False):
             self._pumpkin_logged = True
             LOG.info('PUMPKIN prefab=%s (кандидаты: %s)', prefab, cands)
