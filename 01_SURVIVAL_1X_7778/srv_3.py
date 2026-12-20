@@ -1530,7 +1530,7 @@ class SrvPart3:
             if (not other.authenticated or getattr(other, '_private_gate', False) or
                     other._closing or other.writer.is_closing()):
                 continue
-            via = 'direct'
+            via = 'queue'
             ok = False
             try:
                 if getattr(other, 'respawning', False) or not other.spawned:
@@ -1748,7 +1748,7 @@ class SrvPart3:
             # TimeSnapshot только спавненным; кадр кодируется ОДИН раз и раздаётся всем (раньше - N раз)
             _ts_frame = frame(batch([message('Mirror.TimeSnapshotMessage')], self.now()))
             for _s in _all:
-                if (_s.spawned and not _s._closing and
+                if (_s.spawned and not _s._closing and not _s.world_throttled() and
                         _s.__dict__.get('_outbox_bytes', 0) < getattr(config, 'NETWORK_SNAPSHOT_QUEUE_SKIP', 65536)):
                     _s.send_frame(_ts_frame)
             ticks += 1

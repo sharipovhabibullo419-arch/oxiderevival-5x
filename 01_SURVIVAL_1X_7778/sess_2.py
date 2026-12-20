@@ -2900,7 +2900,7 @@ class SessPart2:
                     shown = f'{self.name}: {text}'
                 import uuid as _uuid
                 _cid = _uuid.uuid4().hex[:8]
-                LOG.info('CHAT IN id=%s netId=%s len=%s hash=%s', _cid, self.net_id, len(text or ''),
+                LOG.info('CHAT IN id=%s netId=%s len=%s crc=%s', _cid, self.net_id, len(text or ''),
                          zlib.crc32(text.encode('utf-8')))
                 delivered, failed = self.server.broadcast_chat(sender, shown, _cid)
                 elapsed_ms = (time.perf_counter() - chat_started) * 1000.0
