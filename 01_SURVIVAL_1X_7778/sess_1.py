@@ -338,7 +338,11 @@ class SessPart1:
         now_m = time.monotonic()
         while pending and now_m - pending[0][2] > 15.0:     # TTL 15 s: старые сразу отправляем напрямую
             old = pending.popleft()
-            self.send_chat(self.rpc('Oxide.PlayerManager', 'RpcSay', old[0], old[1]))
+            age = now_m - old[2]
+            if self.spawned and not self._closing and self.send_chat(self.rpc('Oxide.PlayerManager', 'RpcSay', old[0], old[1])):
+                LOG.warning('CHAT DEFER TTL netId=%s age=%.1fs dropped=%s', self.net_id, age, 0)
+            else:
+                LOG.warning('CHAT DEFER TTL netId=%s age=%.1fs dropped=%s', self.net_id, age, 1)
         pending.append((sender, shown, now_m))
         self._respawn_chat_bytes = total
         return True
