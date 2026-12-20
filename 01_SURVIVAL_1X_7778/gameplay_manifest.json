@@ -121,7 +121,6 @@
       "store": false,
       "duration": 3,
       "requirements": {
-        "coal": 1,
         "sulfur": 1
       },
       "durability": -1,
