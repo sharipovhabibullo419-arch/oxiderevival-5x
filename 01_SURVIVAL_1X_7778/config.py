@@ -807,7 +807,7 @@ DRIVER_RELAY_MOVE = False    # True: сервер сам двигает копи
 # TODO(distribution): PROVERKA APK hammaga tarqalgach (2-3 kun), quyidagini
 #   client_vers = 20261219    # eski (modsiz) APK bloklanadi
 # ga almashtirish kerak - bu egasining alohida qarori.
-client_vers = (369744028, 20261219)  # REVOKED: matching client mode
+client_vers = 20261219  # REVOKED: matching client mode
 CLIENT_VERS_MSG = 'Вышло обновление, скачайте актуальную версию'
 
 # --- Античит (kick + красный SERVER в чат). Админы не проверяются. Пороги щадящие: при ложных кикax увеличьте AC_STRIKES ---
