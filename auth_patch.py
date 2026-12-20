@@ -18,4 +18,4 @@ inject = """
 """
 p.write_text(s[:j] + inject + s[j:], encoding='utf-8')
 py_compile.compile(str(p), doraise=True)
-print('srv_3.py propsатчен, компиляция OK')
+print('srv_3.py пропатчен, компиляция OK')
