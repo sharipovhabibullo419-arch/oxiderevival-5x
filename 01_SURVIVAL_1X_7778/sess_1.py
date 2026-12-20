@@ -830,6 +830,8 @@ class SessPart1:
             return
         real = await self.server.playfab_display_name(ticket)
         if not real:
+            real = await self.server.playfab_admin_display_name(self.account)
+        if not real:
             return
         real = clean_text(real, 24)
         if not real or real == self.name or self.writer.is_closing():
