@@ -1002,6 +1002,34 @@ class SrvPart3:
         from play_history import enqueue
         enqueue(self, session)
 
+    async def playfab_admin_display_name(self, account):
+        try:
+            secret = self._playfab_secret()
+            if not secret or not account or not PLAYFAB_TITLE_ID:
+                return None
+            info = await self._pf_run(self._playfab_admin_call,
+                                      'Admin/GetUserAccountInfo', {'PlayFabId': account})
+            user = (info.get('data') or {}).get('UserInfo') or {}
+            title_info = user.get('TitleInfo') or {}
+            name = title_info.get('DisplayName') or user.get('Username') or None
+            if name:
+                return name
+            try:
+                prof = await self._pf_run(self._playfab_admin_call,
+                                          'Admin/GetProfile', {'PlayFabId': account})
+                profile = (prof.get('data') or {}).get('Profile') or {}
+                for key in ('DisplayName', 'Username', 'Nickname', 'PlayerName', 'Name'):
+                    value = profile.get(key)
+                    if isinstance(value, str) and value.strip():
+                        return value.strip()
+            except Exception:
+                pass
+            LOG.info('NAME admin lookup account=%s: DisplayName пуст', account)
+            return None
+        except Exception as exc:
+            LOG.warning('NAME admin lookup failed account=%s: %s', account, exc)
+            return None
+
     async def playfab_display_name(self, ticket):
         try:
             return await self._pf_run(self._playfab_lookup, ticket)
