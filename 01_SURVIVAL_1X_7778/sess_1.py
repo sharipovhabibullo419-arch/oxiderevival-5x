@@ -42,7 +42,8 @@ class SessPart1:
         # обработку команд и не раздувает буфер asyncio StreamWriter.
         self._outbox = deque()
         self._priority_outbox = deque()
-        self._chat_outbox = deque()
+        self._chat_outbox = deque()      # items: (frame_bytes, monotonic_enqueue_time)
+        self._last_stamp = 0.0
         self._chat_outbox_bytes = 0
         self._chat_spawn_barrier = None
         self._outbox_bytes = 0
@@ -288,13 +289,36 @@ class SessPart1:
         # The last normal frame contains the end of the self-spawn batch.
         self._chat_spawn_barrier = self._outbox[-1] if self._writer_task is not None and self._outbox else None
 
-    def send_chat(self, *messages):
-        """Write complete chat frames directly on the authoritative asyncio loop.
+    def _next_stamp(self):
+        """Strictly increasing batch timestamp for this connection (chat, ping and world share it)."""
+        t = self.server.now()
+        if t <= self._last_stamp:
+            t = self._last_stamp + 1e-4
+        self._last_stamp = t
+        return t
 
-        No game outbox, no drain wait, no flood or duplicate gate. TCP still
-        preserves bytes already handed to the transport. A self-spawn barrier
-        must be respected because Mirror cannot address an unspawned identity.
-        """
+    def _restamp(self, data):
+        """Re-stamp a ready 4-byte-length + 8-byte-timestamp frame at write time, so frames
+        written out of enqueue order (chat first) never carry a decreasing timestamp."""
+        if len(data) < 12:
+            return data
+        return data[:4] + struct.pack('<d', self._next_stamp()) + data[12:]
+
+    def world_throttled(self):
+        """True when this client's TCP buffer is already >256 KB: skip droppable world updates."""
+        transport = getattr(self.writer, 'transport', None)
+        buffered = transport.get_write_buffer_size() if transport is not None else 0
+        if buffered > 256 * 1024:
+            now_m = time.monotonic()
+            if now_m - self.__dict__.get('_throttle_log', 0.0) >= 2.0:
+                self._throttle_log = now_m
+                LOG.info('WORLD THROTTLE netId=%s buffered=%s', self.net_id, buffered)
+            return True
+        return False
+
+    def send_chat(self, *messages):
+        """Queue complete chat frames on the dedicated chat queue (written before priority and
+        world frames by the writer loop, FIFO). Never closes the connection."""
         if self._closing or self.writer.is_closing():
             LOG.info('CHAT send_chat refused: closing netId=%s', self.net_id)
             return False
@@ -302,30 +326,40 @@ class SessPart1:
         if not raw:
             LOG.info('CHAT send_chat refused: empty netId=%s', self.net_id)
             return False
-        data = frame(batch(raw, self.server.now()))
+        t = self._next_stamp()
+        LOG.debug('CHAT STAMP netId=%s t=%.6f', self.net_id, t)
+        data = frame(batch(raw, t))
         transport = getattr(self.writer, 'transport', None)
         buffered = transport.get_write_buffer_size() if transport is not None else 0
         if buffered + len(data) > 16 * 1024 * 1024:
-            LOG.warning('CHAT BACKPRESSURE netId=%s buffered=%s: dropping world backlog, chat still sent',
-                        self.net_id, buffered)
+            dropped = self._outbox_bytes
+            LOG.warning('CHAT BACKPRESSURE netId=%s buffered=%s dropped_world=%s', self.net_id, buffered, dropped)
             self._outbox.clear()
             self._outbox_bytes = 0
             self._chat_spawn_barrier = None
-            if self._outbox_event is not None:
-                self._outbox_event.set()
-        # Flush only frames up to the required spawn, never the whole world
-        # backlog. All calls to write execute synchronously on this same loop.
+        # Flush only frames up to the required spawn, never the whole world backlog.
         barrier = getattr(self, '_chat_spawn_barrier', None)
         if barrier is not None:
             if any(item is barrier for item in self._outbox):
                 while self._outbox:
                     item = self._outbox.popleft()
                     self._outbox_bytes = max(0, self._outbox_bytes - len(item))
-                    self.writer.write(item)
+                    self.writer.write(self._restamp(item))
                     if item is barrier:
                         break
             self._chat_spawn_barrier = None
-        self.writer.write(data)
+        if self._writer_task is None:
+            self.writer.write(self._restamp(data))
+            return True
+        now_m = time.monotonic()
+        self._chat_outbox.append((data, now_m))
+        self._chat_outbox_bytes += len(data)
+        while self._chat_outbox and (self._chat_outbox_bytes > 1024 * 1024 or now_m - self._chat_outbox[0][1] > 60.0):
+            old = self._chat_outbox.popleft()
+            self._chat_outbox_bytes = max(0, self._chat_outbox_bytes - len(old[0]))
+            LOG.warning('CHAT QUEUE DROP netId=%s age=%.1fs oldest dropped', self.net_id, now_m - old[1])
+        if self._outbox_event is not None:
+            self._outbox_event.set()
         return True
 
     def defer_respawn_chat(self, sender, shown):
@@ -389,14 +423,12 @@ class SessPart1:
             return
         if priority:
             # Резерв для pong и чата: обычные игровые обновления его не занимают.
-            limit = 512 * 1024
-            if self._priority_outbox_bytes + len(data) > limit:
-                LOG.warning('PRIORITY BACKPRESSURE netId=%s bytes=%s',
+            limit = 4 * 1024 * 1024
+            while self._priority_outbox and self._priority_outbox_bytes + len(data) > limit:
+                old = self._priority_outbox.popleft()
+                self._priority_outbox_bytes = max(0, self._priority_outbox_bytes - len(old))
+                LOG.warning('PRIORITY BACKPRESSURE netId=%s bytes=%s: oldest priority frame dropped',
                             self.net_id, self._priority_outbox_bytes)
-                self._closing = True
-                self.writer.close()
-                self._outbox_event.set()
-                return
             # NEVER call writer.write here: the sole writer coroutine owns the TCP
             # stream, preserving order and preventing interleaved Mirror frames.
             # Priority queue is drained BEFORE bulk world snapshots.
@@ -425,25 +457,35 @@ class SessPart1:
                 await self._outbox_event.wait()
                 self._outbox_event.clear()
                 while self._chat_outbox or self._priority_outbox or self._outbox:
-                    frames = []
+                    frames, originals = [], []
                     byte_count = 0
+                    # strict order: chat, then priority, then world
                     source = (self._chat_outbox if self._chat_outbox else
                               self._priority_outbox if self._priority_outbox else self._outbox)
-                    # Keep world-state bursts short so late-arriving chat can run next.
-                    # Chat retains its own larger batch and strict FIFO ordering.
-                    chunk_limit = 64 * 1024 if source is self._chat_outbox else 16 * 1024
-                    while source and (not frames or byte_count + len(source[0]) <= chunk_limit):
-                        item = source.popleft()
-                        frames.append(item)
-                        byte_count += len(item)
+                    is_chat = source is self._chat_outbox
+                    chunk_limit = 64 * 1024 if is_chat else 16 * 1024
+                    now_m = time.monotonic()
+                    while source:
+                        item = source[0]
+                        data = item[0] if is_chat else item
+                        if frames and byte_count + len(data) > chunk_limit:
+                            break
+                        source.popleft()
+                        if is_chat and now_m - item[1] > 60.0:
+                            self._chat_outbox_bytes = max(0, self._chat_outbox_bytes - len(data))
+                            LOG.warning('CHAT QUEUE TTL netId=%s age=%.1fs dropped', self.net_id, now_m - item[1])
+                            continue
+                        originals.append(data)
+                        frames.append(self._restamp(data))
+                        byte_count += len(data)
+                    if not frames:
+                        continue
                     self.writer.write(frames[0] if len(frames) == 1 else b''.join(frames))
-                    # drain may finish immediately; cap a stalled TCP peer and
-                    # explicitly yield after each bounded burst.
                     barrier = getattr(self, '_chat_spawn_barrier', None)
-                    if barrier is not None and any(item is barrier for item in frames):
+                    if barrier is not None and any(item is barrier for item in originals):
                         self._chat_spawn_barrier = None
                     await asyncio.wait_for(self.writer.drain(), timeout=15.0)
-                    if source is self._chat_outbox:
+                    if is_chat:
                         self._chat_outbox_bytes = max(0, self._chat_outbox_bytes - byte_count)
                     elif source is self._priority_outbox:
                         self._priority_outbox_bytes = max(0, self._priority_outbox_bytes - byte_count)
