@@ -1527,16 +1527,19 @@ class SrvPart3:
             if id(other) in seen:
                 continue
             seen.add(id(other))
-            if (not other.spawned or not other.authenticated or
-                    getattr(other, '_private_gate', False) or
+            if (not other.authenticated or getattr(other, '_private_gate', False) or
                     other._closing or other.writer.is_closing()):
                 continue
+            via = 'direct'
+            ok = False
             try:
-                if getattr(other, 'respawning', False):
+                if getattr(other, 'respawning', False) or not other.spawned:
+                    via = 'defer'
                     accepted = other.defer_respawn_chat(sender_name, shown_text)
                 else:
                     raw = message('Mirror.RpcMessage', varuint(other.net_id) + tail)
                     accepted = other.send_chat(raw)
+                ok = bool(accepted)
                 if accepted:
                     delivered += 1
                 else:
@@ -1544,6 +1547,7 @@ class SrvPart3:
             except (ConnectionError, OSError, RuntimeError, ValueError):
                 failed += 1
                 LOG.exception('CHAT delivery error target=%s', other.net_id)
+            LOG.info('CHAT OUT target=%s ok=%s via=%s', other.net_id, ok, via)
         LOG.info('CHAT OUT id=%s delivered=%s failed=%s', chat_id, delivered, failed)
         return delivered, failed
 

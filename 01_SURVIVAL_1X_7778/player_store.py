@@ -151,7 +151,7 @@ class PlayerStore:
         from network_shared_state import get_role
         shared_role = get_role(account)
         if shared_role is not None:
-            return shared_role == 'admin', {'admin':'Admin','moderator':'Moderator','media':'Media'}.get(shared_role, '')
+            return shared_role in ('admin', 'media'), {'admin':'Admin','moderator':'Moderator','media':'MEDIA'}.get(shared_role, '')
         rec = self._record(account)
         tag = rec.get('tag') or ''
         if not isinstance(tag, str):

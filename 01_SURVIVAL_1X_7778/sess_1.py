@@ -1,5 +1,6 @@
 import time
 import re
+import zlib
 from boot import *
 from boot import _optional_module, _StubCrafting, _StubStore, _HERE_DIR
 import config
@@ -135,6 +136,8 @@ class SessPart1:
         if self.account in MEDIA_ADMIN_ACCOUNTS and not getattr(self, 'ac_normal', False):
             return True
         global_role = get_role(self.account)
+        if global_role == 'media':
+            return not getattr(self, 'ac_normal', False)      # media = admin rights, not DEV
         if global_role is not None:
             return global_role == 'admin' and not getattr(self, 'ac_normal', False)
         return not getattr(self, 'ac_normal', False) and (bool(self.admin) or 'admin' in str(self.tag or '').lower())
@@ -177,7 +180,7 @@ class SessPart1:
 
     @property
     def tag_label(self):
-        if self.account in MEDIA_ADMIN_ACCOUNTS:
+        if self.account in MEDIA_ADMIN_ACCOUNTS or self.role == 'media':
             return MEDIA_ADMIN_LABEL
         return str(self.tag) if self.tag else 'Admin'
 
@@ -213,7 +216,7 @@ class SessPart1:
         if self.is_dev and not getattr(self, 'hide_dev', False):    # /hide on: префикс [DEV] скрыт, права остаются
             out += f'<color={DEV_COLOR}>[DEV]</color> '
         role = self.role
-        if role == 'media' and self.account not in MEDIA_ADMIN_ACCOUNTS:
+        if role == 'media' and self.account not in MEDIA_ADMIN_ACCOUNTS and not self.is_admin:
             out += f'<color={MEDIA_COLOR}>[{MEDIA_LABEL}]</color> '
         elif role == 'moderator':
             out += f'<color={MODERATOR_COLOR}>[{MODERATOR_LABEL}]</color> '
@@ -303,12 +306,13 @@ class SessPart1:
         transport = getattr(self.writer, 'transport', None)
         buffered = transport.get_write_buffer_size() if transport is not None else 0
         if buffered + len(data) > 16 * 1024 * 1024:
-            LOG.warning('CHAT TRANSPORT STALLED netId=%s buffered=%s', self.net_id, buffered)
-            self._closing = True
-            self.writer.close()
+            LOG.warning('CHAT BACKPRESSURE netId=%s buffered=%s: dropping world backlog, chat still sent',
+                        self.net_id, buffered)
+            self._outbox.clear()
+            self._outbox_bytes = 0
+            self._chat_spawn_barrier = None
             if self._outbox_event is not None:
                 self._outbox_event.set()
-            return False
         # Flush only frames up to the required spawn, never the whole world
         # backlog. All calls to write execute synchronously on this same loop.
         barrier = getattr(self, '_chat_spawn_barrier', None)
@@ -325,26 +329,17 @@ class SessPart1:
         return True
 
     def defer_respawn_chat(self, sender, shown):
-        # During the short destroy/spawn transition, use logical text, not an
-        # RPC addressed to the obsolete netId. Re-encode after new self-spawn.
+        # Recipient is loading/respawning: queue logical text, re-encode after self-spawn.
         pending = self.__dict__.setdefault('_respawn_chat', deque())
         cost = len(sender.encode('utf-8')) + len(shown.encode('utf-8')) + 32
         total = self.__dict__.get('_respawn_chat_bytes', 0) + cost
-        if total > 2 * 1024 * 1024:
-            LOG.warning('CHAT RESPAWN BACKLOG netId=%s', self.net_id)
-            self._closing = True
-            self.writer.close()
-            return False
-        now_m = time.monotonic()
-        while pending and now_m - pending[0][2] > 15.0:     # TTL 15 s: старые сразу отправляем напрямую
+        while pending and total > 2 * 1024 * 1024:
             old = pending.popleft()
-            age = now_m - old[2]
-            if self.spawned and not self._closing and self.send_chat(self.rpc('Oxide.PlayerManager', 'RpcSay', old[0], old[1])):
-                LOG.warning('CHAT DEFER TTL netId=%s age=%.1fs dropped=%s', self.net_id, age, 0)
-            else:
-                LOG.warning('CHAT DEFER TTL netId=%s age=%.1fs dropped=%s', self.net_id, age, 1)
-        pending.append((sender, shown, now_m))
-        self._respawn_chat_bytes = total
+            total -= len(old[0].encode('utf-8')) + len(old[1].encode('utf-8')) + 32
+            LOG.warning('CHAT DEFER OVERFLOW netId=%s dropped oldest', self.net_id)
+        pending.append((sender, shown, time.monotonic()))
+        self._respawn_chat_bytes = max(0, total)
+        self._ensure_chat_sweeper()
         return True
 
     def flush_respawn_chat(self):
@@ -353,7 +348,37 @@ class SessPart1:
         for item in pending:
             sender, shown = item[0], item[1]
             if not self.send_chat(self.rpc('Oxide.PlayerManager', 'RpcSay', sender, shown)):
+                LOG.warning('CHAT DEFER flush failed netId=%s', self.net_id)
                 break
+
+    def _ensure_chat_sweeper(self):
+        task = self.__dict__.get('_chat_sweeper_task')
+        if task is None or task.done():
+            try:
+                self._chat_sweeper_task = asyncio.get_running_loop().create_task(self._chat_sweeper())
+            except RuntimeError:
+                pass
+
+    async def _chat_sweeper(self):
+        """Every 2 s: flush deferred chat once spawned; drop (with log) after 15 s TTL."""
+        try:
+            while not self._closing and not self.writer.is_closing():
+                await asyncio.sleep(2.0)
+                pending = self.__dict__.get('_respawn_chat')
+                if not pending:
+                    return
+                if self.spawned and not getattr(self, 'respawning', False):
+                    self.flush_respawn_chat()
+                    return
+                now_m = time.monotonic()
+                while pending and now_m - pending[0][2] > 15.0:
+                    old = pending.popleft()
+                    LOG.warning('CHAT DEFER TTL netId=%s age=%.1fs dropped=%s', self.net_id, now_m - old[2], 1)
+                self._respawn_chat_bytes = sum(len(i[0].encode('utf-8')) + len(i[1].encode('utf-8')) + 32 for i in pending)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            LOG.exception('CHAT sweeper failed netId=%s', self.net_id)
 
     def _enqueue_frame(self, data, priority=False):
         """Ограниченная очередь записи с отдельным резервом для ping/chat/control."""
@@ -685,6 +710,10 @@ class SessPart1:
     def initialize(self):
         if self.initialized:
             return
+        self._initialize_inner()
+        self.flush_respawn_chat()
+
+    def _initialize_inner(self):
         self.initialized = True
         self.__dict__.pop('_armor_observer_states', None)
         asyncio.get_running_loop().call_later(5.0, self.team_sync)     # тима: состав после входа в игру
@@ -975,6 +1004,8 @@ class SessPart1:
                     self.wipe_player()
                 self.server.wipe_seen[self.account] = self.server.wipe_id
                 self.server.save_wipe()
+            if self.role == 'media' and not getattr(self, 'ac_normal', False):
+                self.admin, self.tag = True, MEDIA_ADMIN_LABEL
             LOG.info('ADMIN check account=%s admin=%s tag=%r', self.account, self.is_admin, self.tag)
             # Админ-режимы не переживают вход: сохранённый годмод давал "HP всегда 100 и урона нет"
             self.god_mode = False
