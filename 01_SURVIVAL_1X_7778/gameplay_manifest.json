@@ -1416,7 +1416,7 @@
   "research": {
     "metal.helmet": {
       "cost": 100,
-      "level": 10,
+      "level": 1,
       "parents": [
         "pickaxe",
         "metal.chestplate"
@@ -1424,7 +1424,7 @@
     },
     "metal.leggings": {
       "cost": 100,
-      "level": 10,
+      "level": 1,
       "parents": [
         "metal.chestplate",
         "metal.boots"
@@ -1432,49 +1432,49 @@
     },
     "hunting.rifle": {
       "cost": 300,
-      "level": 12,
+      "level": 1,
       "parents": [
         "assault.rifle"
       ]
     },
     "revolver": {
       "cost": 100,
-      "level": 7,
+      "level": 1,
       "parents": [
         "pickaxe"
       ]
     },
     "door.metal": {
       "cost": 100,
-      "level": 5,
+      "level": 1,
       "parents": [
         "ceiling.light"
       ]
     },
     "shotgun": {
       "cost": 150,
-      "level": 8,
+      "level": 1,
       "parents": [
         "revolver"
       ]
     },
     "rocket.launcher": {
       "cost": 500,
-      "level": 15,
+      "level": 1,
       "parents": [
         "hunting.rifle"
       ]
     },
     "shell": {
       "cost": 75,
-      "level": 8,
+      "level": 1,
       "parents": [
         "shotgun"
       ]
     },
     "metal.chestplate": {
       "cost": 100,
-      "level": 10,
+      "level": 1,
       "parents": [
         "metal.helmet",
         "metal.leggings"
@@ -1482,84 +1482,84 @@
     },
     "pickaxe": {
       "cost": 50,
-      "level": 2,
+      "level": 1,
       "parents": [
         "building.hammer"
       ]
     },
     "guntrap": {
       "cost": 150,
-      "level": 9,
+      "level": 1,
       "parents": [
         "shotgun"
       ]
     },
     "high.wooden.gates": {
       "cost": 200,
-      "level": 5,
+      "level": 1,
       "parents": [
         "high.wooden.wall"
       ]
     },
     "hazmat": {
       "cost": 150,
-      "level": 4,
+      "level": 1,
       "parents": [
         "building.hammer"
       ]
     },
     "metal.boots": {
       "cost": 100,
-      "level": 10,
+      "level": 1,
       "parents": [
         "metal.leggings"
       ]
     },
     "explosive.charge": {
       "cost": 500,
-      "level": 18,
+      "level": 1,
       "parents": [
         "rocket.launcher"
       ]
     },
     "ceiling.light": {
       "cost": 50,
-      "level": 3,
+      "level": 1,
       "parents": [
         "pickaxe"
       ]
     },
     "door.armored": {
       "cost": 500,
-      "level": 10,
+      "level": 1,
       "parents": [
         "door.metal"
       ]
     },
     "44.bullet": {
       "cost": 50,
-      "level": 7,
+      "level": 1,
       "parents": [
         "revolver"
       ]
     },
     "rocket": {
       "cost": 200,
-      "level": 15,
+      "level": 1,
       "parents": [
         "rocket.launcher"
       ]
     },
     "high.wooden.wall": {
       "cost": 200,
-      "level": 5,
+      "level": 1,
       "parents": [
         "axe"
       ]
     },
     "556.bullet": {
       "cost": 100,
-      "level": 10,
+      "level": 1,
       "parents": [
         "assault.rifle"
       ]
@@ -1571,28 +1571,28 @@
     },
     "axe": {
       "cost": 50,
-      "level": 2,
+      "level": 1,
       "parents": [
         "building.hammer"
       ]
     },
     "assault.rifle": {
       "cost": 200,
-      "level": 10,
+      "level": 1,
       "parents": [
         "shotgun"
       ]
     },
     "medkit": {
       "cost": 50,
-      "level": 3,
+      "level": 1,
       "parents": [
         "building.hammer"
       ]
     },
     "vending.machine": {
       "cost": 200,
-      "level": 10,
+      "level": 1,
       "parents": [
         "pickaxe"
       ]

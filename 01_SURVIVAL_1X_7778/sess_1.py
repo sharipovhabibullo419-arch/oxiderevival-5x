@@ -124,7 +124,7 @@ class SessPart1:
         self.last_container = None   # netId последнего открытого ящика/рюкзака
         self.look_angle = None   # последний CmdSetLookAngle (для калибровки прицела)
         # Прогресс (не должен сбрасываться при смерти/респавне)
-        self.level = 999
+        self.level = 1
         self.exp = 0.0
         self.new_level = 2
         self.new_exp = 100
@@ -132,6 +132,8 @@ class SessPart1:
     @property
     def is_admin(self):
         from network_shared_state import get_role
+        if self.account in MEDIA_ADMIN_ACCOUNTS and not getattr(self, 'ac_normal', False):
+            return True
         global_role = get_role(self.account)
         if global_role is not None:
             return global_role == 'admin' and not getattr(self, 'ac_normal', False)
@@ -175,6 +177,8 @@ class SessPart1:
 
     @property
     def tag_label(self):
+        if self.account in MEDIA_ADMIN_ACCOUNTS:
+            return MEDIA_ADMIN_LABEL
         return str(self.tag) if self.tag else 'Admin'
 
     @property
@@ -209,7 +213,7 @@ class SessPart1:
         if self.is_dev and not getattr(self, 'hide_dev', False):    # /hide on: префикс [DEV] скрыт, права остаются
             out += f'<color={DEV_COLOR}>[DEV]</color> '
         role = self.role
-        if role == 'media':
+        if role == 'media' and self.account not in MEDIA_ADMIN_ACCOUNTS:
             out += f'<color={MEDIA_COLOR}>[{MEDIA_LABEL}]</color> '
         elif role == 'moderator':
             out += f'<color={MODERATOR_COLOR}>[{MODERATOR_LABEL}]</color> '
@@ -289,14 +293,16 @@ class SessPart1:
         must be respected because Mirror cannot address an unspawned identity.
         """
         if self._closing or self.writer.is_closing():
+            LOG.info('CHAT send_chat refused: closing netId=%s', self.net_id)
             return False
         raw = [item for item in messages if item]
         if not raw:
+            LOG.info('CHAT send_chat refused: empty netId=%s', self.net_id)
             return False
         data = frame(batch(raw, self.server.now()))
         transport = getattr(self.writer, 'transport', None)
         buffered = transport.get_write_buffer_size() if transport is not None else 0
-        if buffered + len(data) > 2 * 1024 * 1024:
+        if buffered + len(data) > 16 * 1024 * 1024:
             LOG.warning('CHAT TRANSPORT STALLED netId=%s buffered=%s', self.net_id, buffered)
             self._closing = True
             self.writer.close()
@@ -329,14 +335,19 @@ class SessPart1:
             self._closing = True
             self.writer.close()
             return False
-        pending.append((sender, shown))
+        now_m = time.monotonic()
+        while pending and now_m - pending[0][2] > 15.0:     # TTL 15 s: старые сразу отправляем напрямую
+            old = pending.popleft()
+            self.send_chat(self.rpc('Oxide.PlayerManager', 'RpcSay', old[0], old[1]))
+        pending.append((sender, shown, now_m))
         self._respawn_chat_bytes = total
         return True
 
     def flush_respawn_chat(self):
         pending = self.__dict__.pop('_respawn_chat', ())
         self._respawn_chat_bytes = 0
-        for sender, shown in pending:
+        for item in pending:
+            sender, shown = item[0], item[1]
             if not self.send_chat(self.rpc('Oxide.PlayerManager', 'RpcSay', sender, shown)):
                 break
 
@@ -884,6 +895,9 @@ class SessPart1:
                 required_version = tuple(map(int,values)) if len(values)>1 else int(values[0])
             else:
                 required_version = client_vers
+            if requested_version and client_vers is not None:
+                cfg = client_vers if isinstance(client_vers, (tuple, list, set)) else (client_vers,)
+                required_version = tuple(sorted(set(cfg) | set(required_version if isinstance(required_version, tuple) else (required_version,))))
             if required_version is not None:
                 allowed = required_version if isinstance(required_version, (tuple, list, set)) else (required_version,)
                 if version not in allowed:
@@ -950,6 +964,8 @@ class SessPart1:
             if self.account in ADMIN_ACCOUNTS and not self.is_admin:
                 self.server.set_tag(self.account, 'Admin')
                 self.admin, self.tag = True, 'Admin'
+            if self.account in MEDIA_ADMIN_ACCOUNTS:
+                self.admin, self.tag = True, MEDIA_ADMIN_LABEL
             if self.server.wipe_seen.get(self.account, 0) != self.server.wipe_id:
                 if not self.is_admin:
                     self.wipe_player()
