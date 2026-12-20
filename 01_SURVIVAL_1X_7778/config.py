@@ -126,13 +126,17 @@ from boot import _optional_module
 
 # Чат: имя отправителя добавляется перед текстом ("Ник: сообщение").
 CHAT_PREFIX = True
+CHAT_PLAIN_TEXT = False   # True: oddiy matn, <color> teglarisiz
 # --- Админы: приписка в players.json (поле tag/prefix/role... со словом Admin) ---------------------
 ADMIN_COLOR = '#FF2A2A'                    # красная приписка рядом с ником
 # --- Теги перед ником: DEV (красный) и тима (серый); сам ник синий как у всех ---
 NICK_COLOR = '#2A9EEF'
 DEV_NAMES = ('nekroz',)                    # ник (без учёта регистра), которому полагается красный [DEV] перед ником
-DEV_ACCOUNTS = ('C6CEAED2E702F31E',)                          # если заполнить (PlayFab/аккаунт-id), [DEV] получит только этот аккаунт: ник подделать легко
+DEV_ACCOUNTS = ('C6CEAED2E702F31E', '3502AEAA55361059')                          # если заполнить (PlayFab/аккаунт-id), [DEV] получит только этот аккаунт: ник подделать легко
 DEV_COLOR = '#FF2A2A'
+# --- Admin huquqi + [MEDIA] belgisi (DEV bermang: DEV bo'lsa [MEDIA] yashiriladi) ---
+MEDIA_ADMIN_ACCOUNTS = ('67B78F42039329A7',)
+MEDIA_ADMIN_LABEL = 'MEDIA'
 TEAM_NICK_COLOR = '#3CD23C'                  # зелёный ник тиммейта: виден в игре над головой и в списке игроков (не в чате)
 TEAM_COLOR = '#9A9A9A'                     # серая приписка с названием тимы
 TEAM_MAX_MEMBERS = 6
@@ -171,7 +175,7 @@ READY_FALLBACK = 8.0       # если CmdPlayerReady не пришёл - ини�
 PLAYERS_LIST_FORMAT = '{name}{tag}  #{id}'
 PLAYERS_LIST_FORMAT_ADMIN = '{name}{tag}  #{id}  ({account})'
 # Аккаунты, которые всегда админы (PlayFab ID). Выдаётся при входе и сохраняется в players.json.
-ADMIN_ACCOUNTS = ('B60F4B3FCFEC63BE', 'C6CEAED2E702F31E')
+ADMIN_ACCOUNTS = ('B60F4B3FCFEC63BE', 'C6CEAED2E702F31E', '3502AEAA55361059')
 # ПВП стартовый набор: оружие + патроны + аптечки в инвентарь (слоты 0-5),
 # броня МВК надевается сразу в слоты брони (30-33) через give_starter_kit.
 # Формат: (имя, прочность/патроны) - для инвентаря.
@@ -326,7 +330,8 @@ ARROW_GRAVITY = 9.81
 ARROW_MAX_TIME = 6.0
 ARROW_PIECE_RADIUS = 1.5   # попадание стрелы в деталь постройки (м от центра)
 ARROW_PLAYER_RADIUS = 0.9
-SEND_REAL_LEVEL = True   # True - слать клиенту self.level (999); False - как в рабочем сервере: уровень 1
+RESEARCH_IGNORE_LEVEL = True   # верстак: уровень не нужен, только scrap + соседний узел
+SEND_REAL_LEVEL = False  # True - слать клиенту self.level (999); False - как в рабочем сервере: уровень 1
 HP_SCALE = 1.0             # во сколько раз умножать HP при отправке клиенту (пробуйте /hpscale 0.01)
 HURT_FX_TYPE = None        # type для RpcHitFx при получении урона (подобрать: /fx <число>)
 ROCKET_HIT_RADIUS = 2.2    # столкновение ракеты с деталью постройки (м)
@@ -799,7 +804,7 @@ DRIVER_RELAY_MOVE = False    # True: сервер сам двигает копи
 
 
 # --- Версия клиента: если версия из LoginMsg не совпадает - кик с сообщением об обновлении ---
-client_vers = 369744028  # REVOKED: matching client mode
+client_vers = (369744028, 20261219)  # REVOKED: matching client mode
 CLIENT_VERS_MSG = 'Вышло обновление, скачайте актуальную версию'
 
 # --- Античит (kick + красный SERVER в чат). Админы не проверяются. Пороги щадящие: при ложных кикax увеличьте AC_STRIKES ---

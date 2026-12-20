@@ -166,6 +166,12 @@ class Crafting:
             raise ProtocolError('unknown or already learned blueprint')
         # Дерево исследований - граф соседей (у металлической брони родители замкнуты в кольцо),
         # поэтому достаточно изучить ЛЮБОГО соседа, а не всех сразу.
+        try:
+            from config import RESEARCH_IGNORE_LEVEL
+        except Exception:
+            RESEARCH_IGNORE_LEVEL = True
+        if not RESEARCH_IGNORE_LEVEL and getattr(self.player, 'level', 1) < node.get('level', 1):
+            raise ProtocolError('level too low')
         parents = node['parents']
         if parents and not any(parent in self.player.blueprints for parent in parents):
             raise ProtocolError('learn a neighbouring blueprint first: ' + ', '.join(parents))

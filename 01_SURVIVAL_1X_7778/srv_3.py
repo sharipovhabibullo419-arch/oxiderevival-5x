@@ -1504,7 +1504,7 @@ class SrvPart3:
             if messages:
                 session.send(*messages)
 
-    def broadcast_chat(self, sender_name, shown_text):
+    def broadcast_chat(self, sender_name, shown_text, chat_id='-'):
         """Global chat via each recipient's own guaranteed-spawned PlayerManager.
 
         Previously all clients received an RPC targeting the *sender's* netId.
@@ -1521,6 +1521,7 @@ class SrvPart3:
         payload = b''.join(encode(field[0], value) for field, value in
                            zip(spec['fields'], (sender_name, shown_text)))
         tail = bytes([component]) + struct.pack('<H', spec['hash']) + blob(payload)
+        self.sessions_sanitize()
         seen, delivered, failed = set(), 0, 0
         for other in tuple(self.sessions.values()):
             if id(other) in seen:
@@ -1543,6 +1544,7 @@ class SrvPart3:
             except (ConnectionError, OSError, RuntimeError, ValueError):
                 failed += 1
                 LOG.exception('CHAT delivery error target=%s', other.net_id)
+        LOG.info('CHAT OUT id=%s delivered=%s failed=%s', chat_id, delivered, failed)
         return delivered, failed
 
     def sessions_sanitize(self):

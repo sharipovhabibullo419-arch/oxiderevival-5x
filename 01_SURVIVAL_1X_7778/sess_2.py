@@ -2878,7 +2878,7 @@ class SessPart2:
                 dev = self.is_dev
                 hidden = getattr(self, 'hide_dev', False)
                 admin = (not getattr(self, 'ac_normal', False) and
-                         (role == 'admin' if role is not None else
+                         (self.account in MEDIA_ADMIN_ACCOUNTS or role == 'admin' if role is not None else
                           (bool(self.admin) or 'admin' in str(self.tag or '').lower())))
                 prefix = f'<color={DEV_COLOR}>[DEV]</color> ' if dev and not hidden else ''
                 if role == 'media':
@@ -2892,7 +2892,12 @@ class SessPart2:
                 sender = f'{prefix}{self.name}{suffix}'
                 colored_name = f'{prefix}<color={NICK_COLOR}>{self.name}</color>{suffix}'
                 shown = f'{colored_name}: <color=#FFFFFF>{text}</color>' if CHAT_PREFIX else f'<color=#FFFFFF>{text}</color>'
-                delivered, failed = self.server.broadcast_chat(sender, shown)
+                if globals().get('CHAT_PLAIN_TEXT'):
+                    shown = f'{self.name}: {text}'
+                import uuid as _uuid
+                _cid = _uuid.uuid4().hex[:8]
+                LOG.info('CHAT IN id=%s netId=%s len=%s', _cid, self.net_id, len(text or ''))
+                delivered, failed = self.server.broadcast_chat(sender, shown, _cid)
                 elapsed_ms = (time.perf_counter() - chat_started) * 1000.0
                 now_chat = time.monotonic()
                 LOG.info('CHAT FLOW netId=%s accepted=%s failed=%s handler_ms=%.1f text_len=%s',
