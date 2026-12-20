@@ -834,7 +834,11 @@ class SessPart1:
         if not real:
             return
         real = clean_text(real, 24)
-        if not real or real == self.name or self.writer.is_closing():
+        if not real:
+            return
+        if real != self.name:
+            self.server.set_nickname(self.account, real)   # cache the account nickname in names.json
+        if real == self.name or self.writer.is_closing():
             return
         LOG.info('NAME resolved netId=%s %r -> %r', self.net_id, self.name, real)
         self.name = real
