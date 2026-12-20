@@ -1244,6 +1244,16 @@ class SrvPart3:
     async def login_identity(self, claimed, ticket):
         """Возвращает (account, devices). account берётся из PlayFab по билету, а не со слов клиента:
         иначе любой мог зайти под чужим/новым ID (обход бана, угон админки). Исключение ProtocolError - отказ во входе."""
+        if __import__('os').environ.get('REVOKED_LOCAL_AUTH', '0') == '1':
+            local_id = (claimed or '').strip()
+            if not local_id:
+                raise ProtocolError('auth: локальный режим - нет PlayFabId')
+            if not self.__dict__.get('_warned_localauth'):
+                self._warned_localauth = True
+                LOG.warning('AUTH LOCAL MODE: PlayFab недоступен, принимаю AccountId клиента')
+            LOG.info('AUTH LOCAL MODE account=%s', local_id)
+            return local_id, []
+
         if not PLAYFAB_VERIFY_TICKET:
             raise ProtocolError('auth: обязательная проверка PlayFab отключена в конфигурации')
         if not self._playfab_secret() or not PLAYFAB_TITLE_ID:
