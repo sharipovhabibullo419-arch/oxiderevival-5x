@@ -3,6 +3,7 @@ import logging
 ARMOR_LOG = logging.getLogger('island.armor')
 from boot import *
 from boot import _optional_module, _StubCrafting, _StubStore, _HERE_DIR
+import zlib
 import config
 from config import *
 
@@ -2858,6 +2859,7 @@ class SessPart2:
                     self.send(self.rpc('Oxide.PlayerManager', 'RpcSay', 'Server', 'Нет прав на команды'))
             else:
                 if not text.strip():
+                    LOG.info('CHAT DROP reason=%s netId=%s account=%s', 'empty', self.net_id, self.account)
                     return
                 chat_started = time.perf_counter()
                 # Moderation is a background snapshot; ordinary chat never
@@ -2865,10 +2867,12 @@ class SessPart2:
                 muted, role = self.server.chat_state_cached(self.account)
                 if muted is not None:
                     why, left = muted
+                    LOG.info('CHAT DROP reason=%s netId=%s account=%s', 'muted', self.net_id, self.account)
                     self.send_chat(self.rpc('Oxide.PlayerManager', 'RpcSay', 'Server',
                         'Вы в муте ' + ('навсегда' if left is None else f'ещё {self.server.fmt_span(left)}') + f'. Причина: {why}'))
                     return
                 if self._closing or self.writer.is_closing():
+                    LOG.info('CHAT DROP reason=%s netId=%s account=%s', 'closing', self.net_id, self.account)
                     return
                 if text in ('+', '-'):
                     try:
@@ -2878,10 +2882,10 @@ class SessPart2:
                 dev = self.is_dev
                 hidden = getattr(self, 'hide_dev', False)
                 admin = (not getattr(self, 'ac_normal', False) and
-                         (self.account in MEDIA_ADMIN_ACCOUNTS or role == 'admin' if role is not None else
+                         (self.account in MEDIA_ADMIN_ACCOUNTS or role in ('admin', 'media') if role is not None else
                           (bool(self.admin) or 'admin' in str(self.tag or '').lower())))
                 prefix = f'<color={DEV_COLOR}>[DEV]</color> ' if dev and not hidden else ''
-                if role == 'media':
+                if role == 'media' and not admin:
                     prefix += f'<color={MEDIA_COLOR}>[{MEDIA_LABEL}]</color> '
                 elif role == 'moderator':
                     prefix += f'<color={MODERATOR_COLOR}>[{MODERATOR_LABEL}]</color> '
@@ -2896,7 +2900,8 @@ class SessPart2:
                     shown = f'{self.name}: {text}'
                 import uuid as _uuid
                 _cid = _uuid.uuid4().hex[:8]
-                LOG.info('CHAT IN id=%s netId=%s len=%s', _cid, self.net_id, len(text or ''))
+                LOG.info('CHAT IN id=%s netId=%s len=%s hash=%s', _cid, self.net_id, len(text or ''),
+                         zlib.crc32(text.encode('utf-8')))
                 delivered, failed = self.server.broadcast_chat(sender, shown, _cid)
                 elapsed_ms = (time.perf_counter() - chat_started) * 1000.0
                 now_chat = time.monotonic()

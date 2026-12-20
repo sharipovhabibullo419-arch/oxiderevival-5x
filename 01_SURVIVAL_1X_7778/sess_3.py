@@ -1622,7 +1622,7 @@ class SessPart3:
         return rank
 
     def _fast_plain_chat(self, raw, rank):
-        if (rank(raw) != 1 or not self.authenticated or not self.spawned or
+        if (rank(raw) != 1 or not self.authenticated or
                 getattr(self, '_private_gate', False) or self._closing):
             return False
         # Only plain CmdSay may overtake game commands; slash commands remain
