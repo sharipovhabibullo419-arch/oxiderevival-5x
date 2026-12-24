@@ -137,8 +137,12 @@ def serve(mode):
         'REVOKED_PRIMARY_REPORT_KEY':'server_players_'+mode,
         'PYTHONUNBUFFERED':'1',
     })
+    if mode=='pvp':
+        # CloudScript of title 119171 reads server_stats_srv_1 (PLAYFAB_SERVER_ID).
+        env['REVOKED_SERVER_ID']='srv_1'
+        env['REVOKED_PRIMARY_NAME']='REVIVAL PVP'
     os.chdir(folder)
-    print('SERVER:', profile['name'], 'PORT:', profile['port'],
+    print('SERVER:', env['REVOKED_PRIMARY_NAME'], 'PORT:', profile['port'],
           'VERSION:', profile['client_version'], 'PASS DB:', db,flush=True)
     os.execvpe(sys.executable,
                [sys.executable,str(folder/'server.py'),'--host','0.0.0.0',

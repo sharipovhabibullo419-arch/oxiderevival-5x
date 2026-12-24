@@ -634,7 +634,7 @@ HEAL_ITEMS = (('large.medkit', 100.0), ('medkit', 50.0), ('syringe', 30.0), ('ba
 HUNGER_ITEMS = (('cooked', 35.0), ('can', 25.0), ('chocolate', 20.0), ('apple', 15.0),
                 ('corn', 15.0), ('pumpkin', 15.0), ('meat', 15.0), ('mushroom', 10.0))
 THIRST_ITEMS = (('water', 30.0), ('cola', 25.0), ('tea', 20.0))
-PLAYFAB_TITLE_ID = '139632'      # TitleId игры в PlayFab (для настоящих ников); пусто - угадываем по билету
+PLAYFAB_TITLE_ID = '119171'      # TitleId игры в PlayFab (для настоящих ников); пусто - угадываем по билету
 # Прочность инструментов, выданных без неё (ключ в имени -> прочность)
 DEPLOY_DURABILITY = (('furnace', 100.0), ('anvil', 100.0), ('quarry', 1000.0))   # установленные предметы с полоской HP: инвентарь <-> мир
 TOOL_DURABILITY = (('pickaxe', 200.0), ('hatchet', 128.0), ('axe', 160.0), ('bone.club', 100.0),

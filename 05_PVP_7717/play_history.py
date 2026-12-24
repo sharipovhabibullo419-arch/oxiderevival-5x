@@ -16,7 +16,7 @@ async def publish(server, account, mode, stamp):
         raise RuntimeError('PlayFab history update failed')
 
 def enqueue(server, session):
-    mode = os.environ.get('REVOKED_SERVER_ID', '')
+    mode = os.environ.get('REVOKED_MODE', '')
     account = getattr(session, '_verified_playfab_account', None)
     if (mode not in MODES or not isinstance(account, str) or not account
             or account != getattr(session,'account',None)
