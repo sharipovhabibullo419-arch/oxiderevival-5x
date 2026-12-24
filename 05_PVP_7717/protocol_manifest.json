@@ -1,0 +1,3078 @@
+{
+  "client_version": 369744028,
+  "scene": "Assets/Scenes/Island_Scene.unity",
+  "player_asset_id": 3642189694,
+  "components": [
+    {
+      "index": 0,
+      "class": "PlayerEventHandler",
+      "file_id": "114888194220121470"
+    },
+    {
+      "index": 1,
+      "class": "PlayerDeathHandler",
+      "file_id": "114313446946942033"
+    },
+    {
+      "index": 2,
+      "class": "CCDrivenController",
+      "file_id": "114109873753776189"
+    },
+    {
+      "index": 3,
+      "class": "FootstepPlayer",
+      "file_id": "114277182090088679"
+    },
+    {
+      "index": 4,
+      "class": "PlayerManager",
+      "file_id": "114382536759991509"
+    },
+    {
+      "index": 5,
+      "class": "PlayerVitals",
+      "file_id": "114476108080979323"
+    },
+    {
+      "index": 6,
+      "class": "PlayerInventory",
+      "file_id": "114557543343976191"
+    },
+    {
+      "index": 7,
+      "class": "PlayerCrafter",
+      "file_id": "114695280048154070"
+    },
+    {
+      "index": 8,
+      "class": "PlayerLoot",
+      "file_id": "114911604714251892"
+    },
+    {
+      "index": 9,
+      "class": "PlayerInteraction",
+      "file_id": "114219131114696041"
+    },
+    {
+      "index": 10,
+      "class": "PlayerBuilder",
+      "file_id": "114789453016421937"
+    },
+    {
+      "index": 11,
+      "class": "PlayerEquipment",
+      "file_id": "114331844784132541"
+    },
+    {
+      "index": 12,
+      "class": "PlayerWeapon",
+      "file_id": "114731728474376346"
+    },
+    {
+      "index": 13,
+      "class": "PlayerBlueprints",
+      "file_id": "114444812330958283"
+    },
+    {
+      "index": 14,
+      "class": "MirrorIgnorancePlayer",
+      "file_id": "114003020314083591"
+    },
+    {
+      "index": 15,
+      "class": "PlayerPurchases",
+      "file_id": "114028443285903574"
+    },
+    {
+      "index": 16,
+      "class": "PlayerMissions",
+      "file_id": "114516515813281602"
+    },
+    {
+      "index": 17,
+      "class": "PlayerTeam",
+      "file_id": "114616023844215159"
+    }
+  ],
+  "remote_calls": {
+    "Oxide.PlayerVitals$$RpcSetHealth": {
+      "class": "Oxide.PlayerVitals",
+      "method": "RpcSetHealth",
+      "kind": "TargetRPC",
+      "hash": 10008,
+      "hash32": 1183393560,
+      "fields": [
+        [
+          "Float",
+          "newHealth"
+        ]
+      ],
+      "evidence": "research/0xc7a6c4.c"
+    },
+    "Oxide.PlayerVitals$$RpcSetHunger": {
+      "class": "Oxide.PlayerVitals",
+      "method": "RpcSetHunger",
+      "kind": "TargetRPC",
+      "hash": 29731,
+      "hash32": -2136640477,
+      "fields": [
+        [
+          "Float",
+          "newHunger"
+        ]
+      ],
+      "evidence": "research/0xc7a840.c"
+    },
+    "Oxide.PlayerVitals$$RpcSetThirst": {
+      "class": "Oxide.PlayerVitals",
+      "method": "RpcSetThirst",
+      "kind": "TargetRPC",
+      "hash": 10022,
+      "hash32": -1563810010,
+      "fields": [
+        [
+          "Float",
+          "newHunger"
+        ]
+      ],
+      "evidence": "research/0xc7a9bc.c"
+    },
+    "Oxide.PlayerVitals$$RpcSetStats": {
+      "class": "Oxide.PlayerVitals",
+      "method": "RpcSetStats",
+      "kind": "TargetRPC",
+      "hash": 64979,
+      "hash32": 769261011,
+      "fields": [
+        [
+          "Float",
+          "health"
+        ],
+        [
+          "Float",
+          "hunger"
+        ],
+        [
+          "Float",
+          "thirst"
+        ]
+      ],
+      "evidence": "research/0xc7ab38.c"
+    },
+    "Oxide.PlayerVitals$$RpcSetMetabolism": {
+      "class": "Oxide.PlayerVitals",
+      "method": "RpcSetMetabolism",
+      "kind": "TargetRPC",
+      "hash": 3665,
+      "hash32": 2144210513,
+      "fields": [
+        [
+          "Float",
+          "temp"
+        ],
+        [
+          "Float",
+          "radlvl"
+        ],
+        [
+          "Float",
+          "radpsn"
+        ]
+      ],
+      "evidence": "research/0xc7ace4.c"
+    },
+    "Oxide.PlayerVitals$$RpcSetLevelData": {
+      "class": "Oxide.PlayerVitals",
+      "method": "RpcSetLevelData",
+      "kind": "TargetRPC",
+      "hash": 38495,
+      "hash32": -1803970977,
+      "fields": [
+        [
+          "VarInt",
+          "lvl"
+        ],
+        [
+          "Float",
+          "exp"
+        ],
+        [
+          "VarInt",
+          "newLvl"
+        ],
+        [
+          "VarInt",
+          "newExp"
+        ]
+      ],
+      "evidence": "research/0xc7ae90.c"
+    },
+    "Oxide.PlayerVitals$$CmdOnLanded": {
+      "class": "Oxide.PlayerVitals",
+      "method": "CmdOnLanded",
+      "kind": "Command",
+      "hash": 59084,
+      "hash32": -827660596,
+      "fields": [
+        [
+          "Float",
+          "landSpeed"
+        ]
+      ],
+      "evidence": "research/0xc7b348.c"
+    },
+    "Oxide.MineableObject$$RpcDestroyObject": {
+      "class": "Oxide.MineableObject",
+      "method": "RpcDestroyObject",
+      "kind": "RPC",
+      "hash": 61850,
+      "hash32": 443675034,
+      "fields": [],
+      "evidence": "research/0xc92bc8.c"
+    },
+    "Oxide.MineableTree$$RpcDestroyTree": {
+      "class": "Oxide.MineableTree",
+      "method": "RpcDestroyTree",
+      "kind": "RPC",
+      "hash": 15311,
+      "hash32": 843725775,
+      "fields": [
+        [
+          "Vector3",
+          "v15"
+        ]
+      ],
+      "evidence": "research/0xc93270.c"
+    },
+    "Oxide.CCDrivenController$$CmdFixedMove": {
+      "class": "Oxide.CCDrivenController",
+      "method": "CmdFixedMove",
+      "kind": "Command",
+      "hash": 46153,
+      "hash32": 2120594505,
+      "fields": [
+        [
+          "Move",
+          "move"
+        ]
+      ],
+      "evidence": "research/0xc973a0.c"
+    },
+    "Oxide.PlayerDeathHandler$$RpcOnDeath": {
+      "class": "Oxide.PlayerDeathHandler",
+      "method": "RpcOnDeath",
+      "kind": "RPC",
+      "hash": 59844,
+      "hash32": 2004150724,
+      "fields": [
+        [
+          "Float",
+          "aliveTime"
+        ],
+        [
+          "String",
+          "killer"
+        ],
+        [
+          "String",
+          "weapon"
+        ],
+        [
+          "Float",
+          "distance"
+        ],
+        [
+          "VarInt",
+          "hitboxId"
+        ],
+        [
+          "Vector3",
+          "v28"
+        ],
+        [
+          "Vector3",
+          "v29"
+        ]
+      ],
+      "evidence": "research/0xc9e934.c"
+    },
+    "Oxide.PlayerDeathHandler$$RpcShowSleepingBags": {
+      "class": "Oxide.PlayerDeathHandler",
+      "method": "RpcShowSleepingBags",
+      "kind": "TargetRPC",
+      "hash": 28218,
+      "hash32": 381972026,
+      "fields": [],
+      "evidence": "research/0xc9eb68.c"
+    },
+    "Oxide.GameController$$RpcGlobalMessage": {
+      "class": "Oxide.GameController",
+      "method": "RpcGlobalMessage",
+      "kind": "RPC",
+      "hash": 2847,
+      "hash32": -812512481,
+      "fields": [
+        [
+          "String",
+          "message"
+        ]
+      ],
+      "evidence": "research/0xca87c0.c"
+    },
+    "Oxide.GameController$$RpcSay": {
+      "class": "Oxide.GameController",
+      "method": "RpcSay",
+      "kind": "RPC",
+      "hash": 54928,
+      "hash32": 939316880,
+      "fields": [
+        [
+          "String",
+          "sender"
+        ],
+        [
+          "String",
+          "message"
+        ]
+      ],
+      "evidence": "research/0xca8934.c"
+    },
+    "Oxide.GameController$$RpcSyncTime": {
+      "class": "Oxide.GameController",
+      "method": "RpcSyncTime",
+      "kind": "RPC",
+      "hash": 43798,
+      "hash32": -1049580778,
+      "fields": [
+        [
+          "VarInt",
+          "year"
+        ],
+        [
+          "VarInt",
+          "month"
+        ],
+        [
+          "VarInt",
+          "day"
+        ],
+        [
+          "Float",
+          "time"
+        ],
+        [
+          "VarInt",
+          "weather"
+        ]
+      ],
+      "evidence": "research/0xca8ad0.c"
+    },
+    "Oxide.GameController$$RpcSyncVendingMarkers": {
+      "class": "Oxide.GameController",
+      "method": "RpcSyncVendingMarkers",
+      "kind": "RPC",
+      "hash": 45440,
+      "hash32": -81088128,
+      "fields": [],
+      "evidence": "research/0xca8cac.c"
+    },
+    "Oxide.PlayerCrafter$$CmdCraftItem": {
+      "class": "Oxide.PlayerCrafter",
+      "method": "CmdCraftItem",
+      "kind": "Command",
+      "hash": 23221,
+      "hash32": -1005561163,
+      "fields": [
+        [
+          "String",
+          "item"
+        ],
+        [
+          "VarInt",
+          "amount"
+        ],
+        [
+          "VarInt",
+          "skin"
+        ]
+      ],
+      "evidence": "research/0xcad2f8.c"
+    },
+    "Oxide.PlayerCrafter$$CmdCancelCraftingItem": {
+      "class": "Oxide.PlayerCrafter",
+      "method": "CmdCancelCraftingItem",
+      "kind": "Command",
+      "hash": 52510,
+      "hash32": 1586875678,
+      "fields": [
+        [
+          "VarInt",
+          "index"
+        ]
+      ],
+      "evidence": "research/0xcad49c.c"
+    },
+    "Oxide.PlayerEquipment$$RpcUpdateProtection": {
+      "class": "Oxide.PlayerEquipment",
+      "method": "RpcUpdateProtection",
+      "kind": "TargetRPC",
+      "hash": 57307,
+      "hash32": -169615397,
+      "fields": [
+        [
+          "VarInt",
+          "def"
+        ],
+        [
+          "Float",
+          "rad"
+        ],
+        [
+          "Float",
+          "cold"
+        ]
+      ],
+      "evidence": "research/0xcae10c.c"
+    },
+    "Oxide.PlayerInteraction$$CmdInteract": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdInteract",
+      "kind": "Command",
+      "hash": 41969,
+      "hash32": -319052815,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ]
+      ],
+      "evidence": "research/0xcae90c.c"
+    },
+    "Oxide.PlayerInteraction$$CmdInteractComponent": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdInteractComponent",
+      "kind": "Command",
+      "hash": 21735,
+      "hash32": -1331997465,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ],
+        [
+          "VarInt",
+          "component"
+        ]
+      ],
+      "evidence": "research/0xcaea80.c"
+    },
+    "Oxide.PlayerInteraction$$CmdKeylock": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdKeylock",
+      "kind": "Command",
+      "hash": 26607,
+      "hash32": -1114937361,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ]
+      ],
+      "evidence": "research/0xcaec10.c"
+    },
+    "Oxide.PlayerInteraction$$CmdSwitchFire": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdSwitchFire",
+      "kind": "Command",
+      "hash": 63394,
+      "hash32": -1125058654,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ],
+        [
+          "Bool",
+          "enable"
+        ]
+      ],
+      "evidence": "research/0xcaed84.c"
+    },
+    "Oxide.PlayerInteraction$$CmdSwitchRecycler": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdSwitchRecycler",
+      "kind": "Command",
+      "hash": 9307,
+      "hash32": 561652827,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ],
+        [
+          "Bool",
+          "enable"
+        ]
+      ],
+      "evidence": "research/0xcaef14.c"
+    },
+    "Oxide.PlayerInteraction$$RpcUpdateVendingInfo": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcUpdateVendingInfo",
+      "kind": "TargetRPC",
+      "hash": 51580,
+      "hash32": -456144516,
+      "fields": [
+        [
+          "Bool",
+          "owner"
+        ],
+        [
+          "Bool",
+          "hasOrders"
+        ],
+        [
+          "String",
+          "items"
+        ]
+      ],
+      "evidence": "research/0xcaf0a4.c"
+    },
+    "Oxide.PlayerInteraction$$CmdBuyShopItem": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdBuyShopItem",
+      "kind": "Command",
+      "hash": 44580,
+      "hash32": -54940124,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ],
+        [
+          "VarInt",
+          "orderId"
+        ],
+        [
+          "VarInt",
+          "itemAmount"
+        ]
+      ],
+      "evidence": "research/0xcaf248.c"
+    },
+    "Oxide.PlayerInteraction$$CmdAddShopOrder": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdAddShopOrder",
+      "kind": "Command",
+      "hash": 42842,
+      "hash32": 1260103514,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ],
+        [
+          "String",
+          "itemId"
+        ],
+        [
+          "VarInt",
+          "itemAmount"
+        ],
+        [
+          "String",
+          "costId"
+        ],
+        [
+          "VarInt",
+          "costPerItem"
+        ]
+      ],
+      "evidence": "research/0xcaf3ec.c"
+    },
+    "Oxide.PlayerInteraction$$CmdRemoveShopOrder": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdRemoveShopOrder",
+      "kind": "Command",
+      "hash": 19406,
+      "hash32": 130436046,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ],
+        [
+          "VarInt",
+          "orderId"
+        ]
+      ],
+      "evidence": "research/0xcaf5c0.c"
+    },
+    "Oxide.PlayerInteraction$$CmdTryRepair": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdTryRepair",
+      "kind": "Command",
+      "hash": 8647,
+      "hash32": 759374279,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ]
+      ],
+      "evidence": "research/0xcaf750.c"
+    },
+    "Oxide.PlayerInteraction$$CmdTryClearCupboard": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdTryClearCupboard",
+      "kind": "Command",
+      "hash": 42845,
+      "hash32": 793093981,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ]
+      ],
+      "evidence": "research/0xcaf8c4.c"
+    },
+    "Oxide.PlayerInteraction$$CmdToolHit": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdToolHit",
+      "kind": "Command",
+      "hash": 42442,
+      "hash32": -1492539958,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ]
+      ],
+      "evidence": "research/0xcafa38.c"
+    },
+    "Oxide.PlayerInteraction$$CmdHammerHit": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdHammerHit",
+      "kind": "Command",
+      "hash": 5198,
+      "hash32": -1575611314,
+      "fields": [
+        [
+          "VarUInt",
+          "targetNetId"
+        ]
+      ],
+      "evidence": "research/0xcafbac.c"
+    },
+    "Oxide.PlayerInteraction$$RpcUpdateAnvilInfo": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcUpdateAnvilInfo",
+      "kind": "TargetRPC",
+      "hash": 20296,
+      "hash32": 612192072,
+      "fields": [
+        [
+          "StringArray",
+          "items"
+        ]
+      ],
+      "evidence": "research/0xcafd20.c"
+    },
+    "Oxide.PlayerInteraction$$RpcUpdateCupboardInfo": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcUpdateCupboardInfo",
+      "kind": "TargetRPC",
+      "hash": 9416,
+      "hash32": 693380296,
+      "fields": [
+        [
+          "VarInt",
+          "authorized"
+        ]
+      ],
+      "evidence": "research/0xcafee0.c"
+    },
+    "Oxide.PlayerInteraction$$RpcShowKeypadUI": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcShowKeypadUI",
+      "kind": "TargetRPC",
+      "hash": 25575,
+      "hash32": 1066689511,
+      "fields": [],
+      "evidence": "research/0xcb0054.c"
+    },
+    "Oxide.PlayerInteraction$$RpcHideKeypadUI": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcHideKeypadUI",
+      "kind": "TargetRPC",
+      "hash": 53726,
+      "hash32": 1183699422,
+      "fields": [],
+      "evidence": "research/0xcb01b0.c"
+    },
+    "Oxide.PlayerInteraction$$CmdEnterLockCode": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "CmdEnterLockCode",
+      "kind": "Command",
+      "hash": 45811,
+      "hash32": 41202419,
+      "fields": [
+        [
+          "String",
+          "codeString"
+        ]
+      ],
+      "evidence": "research/0xcb030c.c"
+    },
+    "Oxide.PlayerInteraction$$RpcShowTechTreeUI": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcShowTechTreeUI",
+      "kind": "TargetRPC",
+      "hash": 26651,
+      "hash32": -2053019621,
+      "fields": [],
+      "evidence": "research/0xcb0480.c"
+    },
+    "Oxide.PlayerInteraction$$RpcShowQuestUI": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcShowQuestUI",
+      "kind": "TargetRPC",
+      "hash": 21282,
+      "hash32": -1727179998,
+      "fields": [
+        [
+          "Bool",
+          "canStart"
+        ],
+        [
+          "String",
+          "mission"
+        ],
+        [
+          "VarInt",
+          "reward"
+        ],
+        [
+          "VarInt",
+          "minutes"
+        ]
+      ],
+      "evidence": "research/0xcb05dc.c"
+    },
+    "Oxide.PlayerInteraction$$RpcEnterVehicle": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcEnterVehicle",
+      "kind": "TargetRPC",
+      "hash": 11672,
+      "hash32": -2086916712,
+      "fields": [
+        [
+          "VarUInt",
+          "vehId"
+        ]
+      ],
+      "evidence": "research/0xcb079c.c"
+    },
+    "Oxide.PlayerInteraction$$RpcMountSeat": {
+      "class": "Oxide.PlayerInteraction",
+      "method": "RpcMountSeat",
+      "kind": "TargetRPC",
+      "hash": 41144,
+      "hash32": 1388880056,
+      "fields": [
+        [
+          "VarUInt",
+          "vehId"
+        ]
+      ],
+      "evidence": "research/0xcb0910.c"
+    },
+    "Oxide.PlayerInventory$$TargetPickupNotice": {
+      "class": "Oxide.PlayerInventory",
+      "method": "TargetPickupNotice",
+      "kind": "TargetRPC",
+      "hash": 28542,
+      "hash32": -2092011650,
+      "fields": [
+        [
+          "VarInt",
+          "itemId"
+        ],
+        [
+          "VarInt",
+          "amount"
+        ]
+      ],
+      "evidence": "research/0xcb3bac.c"
+    },
+    "Oxide.PlayerInventory$$TargetDroppedNotice": {
+      "class": "Oxide.PlayerInventory",
+      "method": "TargetDroppedNotice",
+      "kind": "TargetRPC",
+      "hash": 44926,
+      "hash32": -979062914,
+      "fields": [
+        [
+          "VarInt",
+          "itemId"
+        ],
+        [
+          "VarInt",
+          "amount"
+        ]
+      ],
+      "evidence": "research/0xcb3d3c.c"
+    },
+    "Oxide.PlayerInventory$$CmdDragItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "CmdDragItem",
+      "kind": "Command",
+      "hash": 4694,
+      "hash32": -545910186,
+      "fields": [
+        [
+          "String",
+          "fromContainer"
+        ],
+        [
+          "VarInt",
+          "fromIndex"
+        ],
+        [
+          "String",
+          "toContainer"
+        ],
+        [
+          "VarInt",
+          "toIndex"
+        ]
+      ],
+      "evidence": "research/0xcb3fe8.c"
+    },
+    "Oxide.PlayerInventory$$CmdDropItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "CmdDropItem",
+      "kind": "Command",
+      "hash": 60668,
+      "hash32": 1225714940,
+      "fields": [
+        [
+          "String",
+          "container"
+        ],
+        [
+          "VarInt",
+          "i"
+        ]
+      ],
+      "evidence": "research/0xcb41a8.c"
+    },
+    "Oxide.PlayerInventory$$TargetUpdateItemHolder": {
+      "class": "Oxide.PlayerInventory",
+      "method": "TargetUpdateItemHolder",
+      "kind": "TargetRPC",
+      "hash": 16229,
+      "hash32": -1122025627,
+      "fields": [
+        [
+          "String",
+          "item"
+        ],
+        [
+          "VarInt",
+          "amount"
+        ],
+        [
+          "Float",
+          "durability"
+        ],
+        [
+          "VarInt",
+          "ammo"
+        ],
+        [
+          "VarInt",
+          "skin"
+        ],
+        [
+          "VarInt",
+          "slotId"
+        ]
+      ],
+      "evidence": "research/0xcb4338.c"
+    },
+    "Oxide.PlayerInventory$$RpcUpdateSelectedItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "RpcUpdateSelectedItem",
+      "kind": "TargetRPC",
+      "hash": 39616,
+      "hash32": 535141056,
+      "fields": [
+        [
+          "VarInt",
+          "slotId"
+        ],
+        [
+          "Float",
+          "durability"
+        ],
+        [
+          "VarInt",
+          "ammo"
+        ]
+      ],
+      "evidence": "research/0xcb4528.c"
+    },
+    "Oxide.PlayerInventory$$RpcUpdateItemProperties": {
+      "class": "Oxide.PlayerInventory",
+      "method": "RpcUpdateItemProperties",
+      "kind": "TargetRPC",
+      "hash": 53756,
+      "hash32": -1891315204,
+      "fields": [
+        [
+          "VarInt",
+          "slotId"
+        ],
+        [
+          "Float",
+          "durability"
+        ],
+        [
+          "VarInt",
+          "ammo"
+        ]
+      ],
+      "evidence": "research/0xcb46d4.c"
+    },
+    "Oxide.PlayerInventory$$CmdEquipItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "CmdEquipItem",
+      "kind": "Command",
+      "hash": 62753,
+      "hash32": 1883567393,
+      "fields": [
+        [
+          "VarInt",
+          "i"
+        ]
+      ],
+      "evidence": "research/0xcb4880.c"
+    },
+    "Oxide.PlayerInventory$$RpcEquipItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "RpcEquipItem",
+      "kind": "TargetRPC",
+      "hash": 57556,
+      "hash32": -1539448620,
+      "fields": [
+        [
+          "VarInt",
+          "i"
+        ]
+      ],
+      "evidence": "research/0xcb49f4.c"
+    },
+    "Oxide.PlayerInventory$$RpcDestroyEquippedItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "RpcDestroyEquippedItem",
+      "kind": "RPC",
+      "hash": 39523,
+      "hash32": 1687657059,
+      "fields": [
+        [
+          "Bool",
+          "throwing"
+        ]
+      ],
+      "evidence": "research/0xcb4de0.c"
+    },
+    "Oxide.PlayerInventory$$CmdConsumeItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "CmdConsumeItem",
+      "kind": "Command",
+      "hash": 48155,
+      "hash32": -1267352549,
+      "fields": [
+        [
+          "String",
+          "container"
+        ],
+        [
+          "VarInt",
+          "i"
+        ]
+      ],
+      "evidence": "research/0xcb4f54.c"
+    },
+    "Oxide.PlayerInventory$$RpcConsumeSound": {
+      "class": "Oxide.PlayerInventory",
+      "method": "RpcConsumeSound",
+      "kind": "RPC",
+      "hash": 47673,
+      "hash32": -127747527,
+      "fields": [
+        [
+          "String",
+          "itemName"
+        ]
+      ],
+      "evidence": "research/0xcb50e4.c"
+    },
+    "Oxide.PlayerInventory$$CmdSplitItem": {
+      "class": "Oxide.PlayerInventory",
+      "method": "CmdSplitItem",
+      "kind": "Command",
+      "hash": 13928,
+      "hash32": 1361720936,
+      "fields": [
+        [
+          "String",
+          "container"
+        ],
+        [
+          "VarInt",
+          "i"
+        ],
+        [
+          "VarInt",
+          "amount"
+        ]
+      ],
+      "evidence": "research/0xcb5258.c"
+    },
+    "Oxide.PlayerLoot$$CmdStopLooting": {
+      "class": "Oxide.PlayerLoot",
+      "method": "CmdStopLooting",
+      "kind": "Command",
+      "hash": 7343,
+      "hash32": 1059134639,
+      "fields": [],
+      "evidence": "research/0xcb7ba0.c"
+    },
+    "Oxide.PlayerLoot$$TargetSetContainer": {
+      "class": "Oxide.PlayerLoot",
+      "method": "TargetSetContainer",
+      "kind": "TargetRPC",
+      "hash": 14304,
+      "hash32": 1628780512,
+      "fields": [
+        [
+          "String",
+          "panel"
+        ],
+        [
+          "IntArray",
+          "ids"
+        ],
+        [
+          "IntArray",
+          "amounts"
+        ],
+        [
+          "FloatArray",
+          "durabilities"
+        ],
+        [
+          "IntArray",
+          "ammos"
+        ],
+        [
+          "IntArray",
+          "skins"
+        ],
+        [
+          "VarUInt",
+          "targetNetId"
+        ]
+      ],
+      "evidence": "research/0xcb839c.c"
+    },
+    "Oxide.PlayerLoot$$TargetUpdateItemHolder": {
+      "class": "Oxide.PlayerLoot",
+      "method": "TargetUpdateItemHolder",
+      "kind": "TargetRPC",
+      "hash": 55667,
+      "hash32": -1722623629,
+      "fields": [
+        [
+          "String",
+          "item"
+        ],
+        [
+          "VarInt",
+          "amount"
+        ],
+        [
+          "Float",
+          "durability"
+        ],
+        [
+          "VarInt",
+          "ammo"
+        ],
+        [
+          "VarInt",
+          "skin"
+        ],
+        [
+          "VarInt",
+          "slotId"
+        ]
+      ],
+      "evidence": "research/0xcb8758.c"
+    },
+    "Oxide.PlayerManager$$CmdSetLookAngle": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdSetLookAngle",
+      "kind": "Command",
+      "hash": 1021,
+      "hash32": 144835581,
+      "fields": [
+        [
+          "Float",
+          "look"
+        ]
+      ],
+      "evidence": "research/0xcccffc.c"
+    },
+    "Oxide.PlayerManager$$Respawn": {
+      "class": "Oxide.PlayerManager",
+      "method": "Respawn",
+      "kind": "Command",
+      "hash": 18544,
+      "hash32": 1124223088,
+      "fields": [],
+      "evidence": "research/0xccd178.c"
+    },
+    "Oxide.PlayerManager$$CmdRespawn": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdRespawn",
+      "kind": "Command",
+      "hash": 18544,
+      "hash32": 1124223088,
+      "fields": [],
+      "evidence": "research/0xccd17c.c"
+    },
+    "Oxide.PlayerManager$$Respawn_13423328": {
+      "class": "Oxide.PlayerManager",
+      "method": "Respawn_13423328",
+      "kind": "Command",
+      "hash": 20897,
+      "hash32": -2001317471,
+      "fields": [
+        [
+          "VarUInt",
+          "sleepingbag"
+        ]
+      ],
+      "evidence": "research/0xccd2e0.c"
+    },
+    "Oxide.PlayerManager$$CmdRespawnAt": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdRespawnAt",
+      "kind": "Command",
+      "hash": 20897,
+      "hash32": -2001317471,
+      "fields": [
+        [
+          "VarUInt",
+          "sleepingbag"
+        ]
+      ],
+      "evidence": "research/0xccd2e4.c"
+    },
+    "Oxide.PlayerManager$$Suicide": {
+      "class": "Oxide.PlayerManager",
+      "method": "Suicide",
+      "kind": "Command",
+      "hash": 3072,
+      "hash32": 1451232256,
+      "fields": [],
+      "evidence": "research/0xccd458.c"
+    },
+    "Oxide.PlayerManager$$CmdSuicide": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdSuicide",
+      "kind": "Command",
+      "hash": 3072,
+      "hash32": 1451232256,
+      "fields": [],
+      "evidence": "research/0xccd45c.c"
+    },
+    "Oxide.PlayerManager$$CmdPlayerReady": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdPlayerReady",
+      "kind": "Command",
+      "hash": 22000,
+      "hash32": -1129425424,
+      "fields": [],
+      "evidence": "research/0xccd744.c"
+    },
+    "Oxide.PlayerManager$$TargetSyncTime": {
+      "class": "Oxide.PlayerManager",
+      "method": "TargetSyncTime",
+      "kind": "TargetRPC",
+      "hash": 29386,
+      "hash32": 2141221578,
+      "fields": [
+        [
+          "VarInt",
+          "year"
+        ],
+        [
+          "VarInt",
+          "month"
+        ],
+        [
+          "VarInt",
+          "day"
+        ],
+        [
+          "Float",
+          "time"
+        ],
+        [
+          "VarInt",
+          "weather"
+        ]
+      ],
+      "evidence": "research/0xccd8d0.c"
+    },
+    "Oxide.PlayerManager$$TargetUpdateServerInfo": {
+      "class": "Oxide.PlayerManager",
+      "method": "TargetUpdateServerInfo",
+      "kind": "TargetRPC",
+      "hash": 1790,
+      "hash32": -696842498,
+      "fields": [
+        [
+          "String",
+          "serverName"
+        ],
+        [
+          "VarInt",
+          "maxPlayers"
+        ]
+      ],
+      "evidence": "research/0xccdaac.c"
+    },
+    "Oxide.PlayerManager$$RpcSetLookAngle": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcSetLookAngle",
+      "kind": "RPC",
+      "hash": 35800,
+      "hash32": -536376360,
+      "fields": [
+        [
+          "Float",
+          "look"
+        ]
+      ],
+      "evidence": "research/0xccdd80.c"
+    },
+    "Oxide.PlayerManager$$TargetMessage": {
+      "class": "Oxide.PlayerManager",
+      "method": "TargetMessage",
+      "kind": "TargetRPC",
+      "hash": 46672,
+      "hash32": 1274984016,
+      "fields": [
+        [
+          "String",
+          "msg"
+        ]
+      ],
+      "evidence": "research/0xccdf00.c"
+    },
+    "Oxide.PlayerManager$$RpcSetLastAngle": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcSetLastAngle",
+      "kind": "TargetRPC",
+      "hash": 9340,
+      "hash32": -2060770180,
+      "fields": [
+        [
+          "Float",
+          "x"
+        ],
+        [
+          "Float",
+          "y"
+        ]
+      ],
+      "evidence": "research/0xcce0b4.c"
+    },
+    "Oxide.PlayerManager$$RpcOnHit": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcOnHit",
+      "kind": "TargetRPC",
+      "hash": 15874,
+      "hash32": 797457922,
+      "fields": [
+        [
+          "Bool",
+          "isHeadshot"
+        ]
+      ],
+      "evidence": "research/0xcce244.c"
+    },
+    "Oxide.PlayerManager$$CmdSay": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdSay",
+      "kind": "Command",
+      "hash": 33767,
+      "hash32": 1341817831,
+      "fields": [
+        [
+          "String",
+          "message"
+        ]
+      ],
+      "evidence": "research/0xcce4e8.c"
+    },
+    "Oxide.PlayerManager$$RpcSay": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcSay",
+      "kind": "RPC",
+      "hash": 8412,
+      "hash32": -1661591332,
+      "fields": [
+        [
+          "String",
+          "sender"
+        ],
+        [
+          "String",
+          "message"
+        ]
+      ],
+      "evidence": "research/0xcce65c.c"
+    },
+    "Oxide.PlayerManager$$CmdSendCommand": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdSendCommand",
+      "kind": "Command",
+      "hash": 17347,
+      "hash32": -1012251709,
+      "fields": [
+        [
+          "String",
+          "command"
+        ]
+      ],
+      "evidence": "research/0xcce7ec.c"
+    },
+    "Oxide.PlayerManager$$RpcSendReply": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcSendReply",
+      "kind": "TargetRPC",
+      "hash": 26603,
+      "hash32": 1818847211,
+      "fields": [
+        [
+          "String",
+          "reply"
+        ]
+      ],
+      "evidence": "research/0xcce960.c"
+    },
+    "Oxide.PlayerManager$$TargetRpcSendClientCommand": {
+      "class": "Oxide.PlayerManager",
+      "method": "TargetRpcSendClientCommand",
+      "kind": "TargetRPC",
+      "hash": 23282,
+      "hash32": -219849998,
+      "fields": [
+        [
+          "String",
+          "strCommand"
+        ]
+      ],
+      "evidence": "research/0xccead4.c"
+    },
+    "Oxide.PlayerManager$$RpcForcePosition": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcForcePosition",
+      "kind": "TargetRPC",
+      "hash": 7986,
+      "hash32": -714072270,
+      "fields": [
+        [
+          "Vector3",
+          "v15"
+        ]
+      ],
+      "evidence": "research/0xccecc8.c"
+    },
+    "Oxide.PlayerManager$$ExitVehicle": {
+      "class": "Oxide.PlayerManager",
+      "method": "ExitVehicle",
+      "kind": "Command",
+      "hash": 19256,
+      "hash32": 2068400952,
+      "fields": [],
+      "evidence": "research/0xccf37c.c"
+    },
+    "Oxide.PlayerManager$$CmdExitVehicle": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdExitVehicle",
+      "kind": "Command",
+      "hash": 19256,
+      "hash32": 2068400952,
+      "fields": [],
+      "evidence": "research/0xccf3f4.c"
+    },
+    "Oxide.PlayerManager$$RpcExitVehicle": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcExitVehicle",
+      "kind": "TargetRPC",
+      "hash": 57257,
+      "hash32": 458743721,
+      "fields": [
+        [
+          "Vector3",
+          "v19"
+        ],
+        [
+          "Vector3",
+          "v20"
+        ]
+      ],
+      "evidence": "research/0xccf558.c"
+    },
+    "Oxide.PlayerManager$$DismountSeat": {
+      "class": "Oxide.PlayerManager",
+      "method": "DismountSeat",
+      "kind": "Command",
+      "hash": 56962,
+      "hash32": 450485890,
+      "fields": [],
+      "evidence": "research/0xccf718.c"
+    },
+    "Oxide.PlayerManager$$CmdDismountSeat": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdDismountSeat",
+      "kind": "Command",
+      "hash": 56962,
+      "hash32": 450485890,
+      "fields": [],
+      "evidence": "research/0xccf790.c"
+    },
+    "Oxide.PlayerManager$$RpcDismountSeat": {
+      "class": "Oxide.PlayerManager",
+      "method": "RpcDismountSeat",
+      "kind": "TargetRPC",
+      "hash": 7273,
+      "hash32": -628286359,
+      "fields": [
+        [
+          "Vector3",
+          "v19"
+        ],
+        [
+          "Vector3",
+          "v20"
+        ]
+      ],
+      "evidence": "research/0xccf8f4.c"
+    },
+    "Oxide.PlayerManager$$TargetKick": {
+      "class": "Oxide.PlayerManager",
+      "method": "TargetKick",
+      "kind": "TargetRPC",
+      "hash": 19131,
+      "hash32": -1040430405,
+      "fields": [
+        [
+          "String",
+          "reason"
+        ]
+      ],
+      "evidence": "research/0xcd0184.c"
+    },
+    "Oxide.PlayerManager$$TargetConsoleMessage": {
+      "class": "Oxide.PlayerManager",
+      "method": "TargetConsoleMessage",
+      "kind": "TargetRPC",
+      "hash": 13649,
+      "hash32": -742836911,
+      "fields": [
+        [
+          "String",
+          "msg"
+        ]
+      ],
+      "evidence": "research/0xcd0388.c"
+    },
+    "Oxide.PlayerManager$$CmdSendInfo": {
+      "class": "Oxide.PlayerManager",
+      "method": "CmdSendInfo",
+      "kind": "Command",
+      "hash": 42609,
+      "hash32": -1555192207,
+      "fields": [
+        [
+          "VarInt",
+          "category"
+        ],
+        [
+          "String",
+          "info"
+        ]
+      ],
+      "evidence": "research/0xcd055c.c"
+    },
+    "Oxide.PlayerPurchases$$CmdBuyItem": {
+      "class": "Oxide.PlayerPurchases",
+      "method": "CmdBuyItem",
+      "kind": "Command",
+      "hash": 38725,
+      "hash32": -1406822587,
+      "fields": [
+        [
+          "String",
+          "item"
+        ],
+        [
+          "VarInt",
+          "price"
+        ]
+      ],
+      "evidence": "research/0xcd4ef4.c"
+    },
+    "Oxide.PlayerPurchases$$TargetUpdateBalance": {
+      "class": "Oxide.PlayerPurchases",
+      "method": "TargetUpdateBalance",
+      "kind": "TargetRPC",
+      "hash": 48126,
+      "hash32": 1310112766,
+      "fields": [
+        [
+          "VarInt",
+          "balance"
+        ]
+      ],
+      "evidence": "research/0xcd5084.c"
+    },
+    "Oxide.PlayersList$$RpcUpdateList": {
+      "class": "Oxide.PlayersList",
+      "method": "RpcUpdateList",
+      "kind": "RPC",
+      "hash": 37914,
+      "hash32": -2059824102,
+      "fields": [
+        [
+          "StringArray",
+          "items"
+        ]
+      ],
+      "evidence": "research/0xcd63d8.c"
+    },
+    "Oxide.PlayerTeam$$CmdCreateTeam": {
+      "class": "Oxide.PlayerTeam",
+      "method": "CmdCreateTeam",
+      "kind": "Command",
+      "hash": 3101,
+      "hash32": -563147747,
+      "fields": [
+        [
+          "String",
+          "teamName"
+        ]
+      ],
+      "evidence": "research/0xcd7574.c"
+    },
+    "Oxide.PlayerTeam$$RpcUpdateTeamData": {
+      "class": "Oxide.PlayerTeam",
+      "method": "RpcUpdateTeamData",
+      "kind": "TargetRPC",
+      "hash": 38425,
+      "hash32": -1708091879,
+      "fields": [
+        [
+          "StringArray",
+          "items"
+        ]
+      ],
+      "evidence": "research/0xcd76e8.c"
+    },
+    "Oxide.PlayerTeam$$RpcCreateTeamResponse": {
+      "class": "Oxide.PlayerTeam",
+      "method": "RpcCreateTeamResponse",
+      "kind": "TargetRPC",
+      "hash": 10424,
+      "hash32": 1053239480,
+      "fields": [
+        [
+          "Bool",
+          "done"
+        ],
+        [
+          "String",
+          "response"
+        ]
+      ],
+      "evidence": "research/0xcd78d8.c"
+    },
+    "Oxide.PlayerTeam$$CmdInvitePlayer": {
+      "class": "Oxide.PlayerTeam",
+      "method": "CmdInvitePlayer",
+      "kind": "Command",
+      "hash": 27338,
+      "hash32": 870738634,
+      "fields": [
+        [
+          "String",
+          "id"
+        ]
+      ],
+      "evidence": "research/0xcd7a6c.c"
+    },
+    "Oxide.PlayerTeam$$RpcSendTeamInvite": {
+      "class": "Oxide.PlayerTeam",
+      "method": "RpcSendTeamInvite",
+      "kind": "TargetRPC",
+      "hash": 35361,
+      "hash32": 5736993,
+      "fields": [
+        [
+          "String",
+          "teamName"
+        ]
+      ],
+      "evidence": "research/0xcd7be0.c"
+    },
+    "Oxide.PlayerTeam$$CmdInvitationAction": {
+      "class": "Oxide.PlayerTeam",
+      "method": "CmdInvitationAction",
+      "kind": "Command",
+      "hash": 7324,
+      "hash32": 961682588,
+      "fields": [
+        [
+          "Bool",
+          "status"
+        ]
+      ],
+      "evidence": "research/0xcd7da8.c"
+    },
+    "Oxide.PlayerTeam$$CmdKickTeamPlayer": {
+      "class": "Oxide.PlayerTeam",
+      "method": "CmdKickTeamPlayer",
+      "kind": "Command",
+      "hash": 35232,
+      "hash32": 1033931168,
+      "fields": [
+        [
+          "String",
+          "id"
+        ]
+      ],
+      "evidence": "research/0xcd7f74.c"
+    },
+    "Oxide.PlayerTeam$$CmdLeaveTeam": {
+      "class": "Oxide.PlayerTeam",
+      "method": "CmdLeaveTeam",
+      "kind": "Command",
+      "hash": 33004,
+      "hash32": -2046983956,
+      "fields": [],
+      "evidence": "research/0xcd80ec.c"
+    },
+    "PlayerBlueprints$$CmdBlueprintsRequest": {
+      "class": "PlayerBlueprints",
+      "method": "CmdBlueprintsRequest",
+      "kind": "Command",
+      "hash": 25815,
+      "hash32": -940874537,
+      "fields": [],
+      "evidence": "research/0xd82e50.c"
+    },
+    "PlayerBlueprints$$RpcUpdateTechTree": {
+      "class": "PlayerBlueprints",
+      "method": "RpcUpdateTechTree",
+      "kind": "TargetRPC",
+      "hash": 63824,
+      "hash32": 1880553808,
+      "fields": [
+        [
+          "StringArray",
+          "items"
+        ]
+      ],
+      "evidence": "research/0xd82fb4.c"
+    },
+    "PlayerBlueprints$$RpcSetPurchasedItems": {
+      "class": "PlayerBlueprints",
+      "method": "RpcSetPurchasedItems",
+      "kind": "TargetRPC",
+      "hash": 62262,
+      "hash32": -1102712010,
+      "fields": [
+        [
+          "StringArray",
+          "items"
+        ]
+      ],
+      "evidence": "research/0xd83128.c"
+    },
+    "PlayerBlueprints$$CmdResearch": {
+      "class": "PlayerBlueprints",
+      "method": "CmdResearch",
+      "kind": "Command",
+      "hash": 609,
+      "hash32": -843185567,
+      "fields": [
+        [
+          "String",
+          "item"
+        ]
+      ],
+      "evidence": "research/0xd8329c.c"
+    },
+    "PlayerWeapon$$RpcChangeSameWeapon": {
+      "class": "PlayerWeapon",
+      "method": "RpcChangeSameWeapon",
+      "kind": "RPC",
+      "hash": 48265,
+      "hash32": 777895049,
+      "fields": [],
+      "evidence": "research/0xd858c0.c"
+    },
+    "PlayerWeapon$$CmdFireAnim": {
+      "class": "PlayerWeapon",
+      "method": "CmdFireAnim",
+      "kind": "Command",
+      "hash": 17325,
+      "hash32": -1630452819,
+      "fields": [],
+      "evidence": "research/0xd85a1c.c"
+    },
+    "PlayerWeapon$$RpcFireAnim": {
+      "class": "PlayerWeapon",
+      "method": "RpcFireAnim",
+      "kind": "RPC",
+      "hash": 2542,
+      "hash32": -1026684434,
+      "fields": [],
+      "evidence": "research/0xd85b80.c"
+    },
+    "PlayerWeapon$$RpcReload": {
+      "class": "PlayerWeapon",
+      "method": "RpcReload",
+      "kind": "RPC",
+      "hash": 3738,
+      "hash32": 1259474586,
+      "fields": [],
+      "evidence": "research/0xd85cdc.c"
+    },
+    "PlayerWeapon$$CmdHitFx": {
+      "class": "PlayerWeapon",
+      "method": "CmdHitFx",
+      "kind": "Command",
+      "hash": 48565,
+      "hash32": -1544438347,
+      "fields": [
+        [
+          "VarInt",
+          "v23"
+        ],
+        [
+          "Vector3",
+          "v35"
+        ],
+        [
+          "Quaternion",
+          "v37"
+        ],
+        [
+          "VarInt",
+          "v22"
+        ]
+      ],
+      "evidence": "research/0xd86050.c"
+    },
+    "PlayerWeapon$$RpcHitFx": {
+      "class": "PlayerWeapon",
+      "method": "RpcHitFx",
+      "kind": "RPC",
+      "hash": 23460,
+      "hash32": 279993252,
+      "fields": [
+        [
+          "VarInt",
+          "type"
+        ],
+        [
+          "Vector3",
+          "v23"
+        ],
+        [
+          "Quaternion",
+          "v24"
+        ],
+        [
+          "VarInt",
+          "index"
+        ]
+      ],
+      "evidence": "research/0xd86250.c"
+    },
+    "PlayerWeapon$$CmdSetAim": {
+      "class": "PlayerWeapon",
+      "method": "CmdSetAim",
+      "kind": "Command",
+      "hash": 48268,
+      "hash32": 1863695500,
+      "fields": [
+        [
+          "Bool",
+          "v4"
+        ]
+      ],
+      "evidence": "research/0xd8645c.c"
+    },
+    "PlayerWeapon$$RpcSetAim": {
+      "class": "PlayerWeapon",
+      "method": "RpcSetAim",
+      "kind": "RPC",
+      "hash": 26931,
+      "hash32": 294676787,
+      "fields": [
+        [
+          "Bool",
+          "enable"
+        ]
+      ],
+      "evidence": "research/0xd865d0.c"
+    },
+    "PlayerWeapon$$CmdVerifyShot": {
+      "class": "PlayerWeapon",
+      "method": "CmdVerifyShot",
+      "kind": "Command",
+      "hash": 61509,
+      "hash32": -462884795,
+      "fields": [
+        [
+          "VarInt",
+          "weaponId"
+        ],
+        [
+          "Bool",
+          "hit"
+        ],
+        [
+          "VarUInt",
+          "targetId"
+        ],
+        [
+          "VarInt",
+          "hitboxId"
+        ],
+        [
+          "Vector3",
+          "v28"
+        ],
+        [
+          "Vector3",
+          "v29"
+        ],
+        [
+          "VarInt",
+          "frameCount"
+        ]
+      ],
+      "evidence": "research/0xd86744.c"
+    },
+    "PlayerWeapon$$CmdVerifyHit": {
+      "class": "PlayerWeapon",
+      "method": "CmdVerifyHit",
+      "kind": "Command",
+      "hash": 45826,
+      "hash32": 2062004994,
+      "fields": [
+        [
+          "VarInt",
+          "weaponId"
+        ],
+        [
+          "Bool",
+          "hit"
+        ],
+        [
+          "VarUInt",
+          "targetId"
+        ],
+        [
+          "VarInt",
+          "hitboxId"
+        ],
+        [
+          "VarInt",
+          "frameCount"
+        ]
+      ],
+      "evidence": "research/0xd86978.c"
+    },
+    "PlayerWeapon$$CmdTryLaunch": {
+      "class": "PlayerWeapon",
+      "method": "CmdTryLaunch",
+      "kind": "Command",
+      "hash": 26688,
+      "hash32": -1242011584,
+      "fields": [
+        [
+          "VarInt",
+          "weaponId"
+        ],
+        [
+          "Vector3",
+          "v22"
+        ],
+        [
+          "Vector3",
+          "v23"
+        ],
+        [
+          "VarInt",
+          "frameCount"
+        ]
+      ],
+      "evidence": "research/0xd86b4c.c"
+    },
+    "PlayerWeapon$$CmdTryReload": {
+      "class": "PlayerWeapon",
+      "method": "CmdTryReload",
+      "kind": "Command",
+      "hash": 41530,
+      "hash32": 1301848634,
+      "fields": [
+        [
+          "VarInt",
+          "weaponId"
+        ],
+        [
+          "Bool",
+          "send"
+        ]
+      ],
+      "evidence": "research/0xd86d3c.c"
+    },
+    "Oxide.CCDrivenController$$RpcFixedMove": {
+      "class": "Oxide.CCDrivenController",
+      "method": "RpcFixedMove",
+      "kind": "RPC",
+      "hash": 5216,
+      "hash32": 3925218400,
+      "fields": [
+        [
+          "Move",
+          "move"
+        ]
+      ],
+      "evidence": "../Scripts/Assembly-CSharp/Oxide/CCDrivenController.cs",
+      "derived_from_signature": true
+    }
+  },
+  "serializers": {
+    "Mirror.TimeSnapshotMessage_26199656": {
+      "fields": [],
+      "evidence": "research/0x18fc668.c"
+    },
+    "Mirror.ReadyMessage_26199668": {
+      "fields": [],
+      "evidence": "research/0x18fc674.c"
+    },
+    "Mirror.NotReadyMessage_26199680": {
+      "fields": [],
+      "evidence": "research/0x18fc680.c"
+    },
+    "Mirror.AddPlayerMessage_26199692": {
+      "fields": [],
+      "evidence": "research/0x18fc68c.c"
+    },
+    "Mirror.SceneMessage_26199784": {
+      "fields": [],
+      "evidence": "research/0x18fc6e8.c"
+    },
+    "Mirror.SceneOperation_26199848": {
+      "fields": [],
+      "evidence": "research/0x18fc728.c"
+    },
+    "Mirror.CommandMessage_26199968": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x18fc7a0.c"
+    },
+    "Mirror.RpcMessage_26200164": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x18fc864.c"
+    },
+    "Mirror.SpawnMessage_26200556": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Bool",
+          "isLocalPlayer"
+        ],
+        [
+          "Bool",
+          "isOwner"
+        ],
+        [
+          "VarULong",
+          "sceneId"
+        ],
+        [
+          "VarUInt",
+          "assetId"
+        ],
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Quaternion",
+          "rotation"
+        ],
+        [
+          "Vector3",
+          "scale"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x18fc9ec.c"
+    },
+    "Mirror.ChangeOwnerMessage_26200824": {
+      "fields": [],
+      "evidence": "research/0x18fcaf8.c"
+    },
+    "Mirror.ObjectSpawnStartedMessage_26200896": {
+      "fields": [],
+      "evidence": "research/0x18fcb40.c"
+    },
+    "Mirror.ObjectSpawnFinishedMessage_26200908": {
+      "fields": [],
+      "evidence": "research/0x18fcb4c.c"
+    },
+    "Mirror.ObjectDestroyMessage_26200936": {
+      "fields": [],
+      "evidence": "research/0x18fcb68.c"
+    },
+    "Mirror.ObjectHideMessage_26200968": {
+      "fields": [],
+      "evidence": "research/0x18fcb88.c"
+    },
+    "Mirror.EntityStateMessage_26201036": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x18fcbcc.c"
+    },
+    "Mirror.NetworkPingMessage_26201144": {
+      "fields": [],
+      "evidence": "research/0x18fcc38.c"
+    },
+    "Mirror.NetworkPongMessage_26201268": {
+      "fields": [],
+      "evidence": "research/0x18fccb4.c"
+    },
+    "Mirror.Authenticators.BasicAuthenticator_AuthRequestMessage": {
+      "fields": [],
+      "evidence": "research/0x18fcd30.c"
+    },
+    "Mirror.Authenticators.BasicAuthenticator_AuthResponseMessage": {
+      "fields": [],
+      "evidence": "research/0x18fcd9c.c"
+    },
+    "Mirror.Authenticators.DeviceAuthenticator_AuthRequestMessage": {
+      "fields": [],
+      "evidence": "research/0x18fcdd4.c"
+    },
+    "Mirror.Authenticators.DeviceAuthenticator_AuthResponseMessage": {
+      "fields": [],
+      "evidence": "research/0x18fcde4.c"
+    },
+    "Mirror.Stats": {
+      "fields": [
+        [
+          "VarInt",
+          "connections"
+        ],
+        [
+          "Double",
+          "uptime"
+        ],
+        [
+          "VarInt",
+          "configuredTickRate"
+        ],
+        [
+          "VarInt",
+          "actualTickRate"
+        ],
+        [
+          "VarLong",
+          "sentBytesPerSecond"
+        ],
+        [
+          "VarLong",
+          "receiveBytesPerSecond"
+        ],
+        [
+          "Float",
+          "serverTickInterval"
+        ],
+        [
+          "Double",
+          "fullUpdateAvg"
+        ],
+        [
+          "Double",
+          "serverEarlyAvg"
+        ],
+        [
+          "Double",
+          "serverLateAvg"
+        ],
+        [
+          "Double",
+          "transportEarlyAvg"
+        ],
+        [
+          "Double",
+          "transportLateAvg"
+        ]
+      ],
+      "evidence": "research/0x192455c.c"
+    },
+    "Mirror.TimeSnapshotMessage_26375148": {
+      "fields": [],
+      "evidence": "research/0x19273ec.c"
+    },
+    "Mirror.ReadyMessage_26375160": {
+      "fields": [],
+      "evidence": "research/0x19273f8.c"
+    },
+    "Mirror.NotReadyMessage_26375172": {
+      "fields": [],
+      "evidence": "research/0x1927404.c"
+    },
+    "Mirror.AddPlayerMessage_26375184": {
+      "fields": [],
+      "evidence": "research/0x1927410.c"
+    },
+    "Mirror.SceneMessage_26375276": {
+      "fields": [],
+      "evidence": "research/0x192746c.c"
+    },
+    "Mirror.SceneOperation_26375340": {
+      "fields": [],
+      "evidence": "research/0x19274ac.c"
+    },
+    "Mirror.CommandMessage_26375460": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x1927524.c"
+    },
+    "Mirror.RpcMessage_26375656": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x19275e8.c"
+    },
+    "Mirror.SpawnMessage_26376048": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Bool",
+          "isLocalPlayer"
+        ],
+        [
+          "Bool",
+          "isOwner"
+        ],
+        [
+          "VarULong",
+          "sceneId"
+        ],
+        [
+          "VarUInt",
+          "assetId"
+        ],
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Quaternion",
+          "rotation"
+        ],
+        [
+          "Vector3",
+          "scale"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x1927770.c"
+    },
+    "Mirror.ChangeOwnerMessage_26376316": {
+      "fields": [],
+      "evidence": "research/0x192787c.c"
+    },
+    "Mirror.ObjectSpawnStartedMessage_26376388": {
+      "fields": [],
+      "evidence": "research/0x19278c4.c"
+    },
+    "Mirror.ObjectSpawnFinishedMessage_26376400": {
+      "fields": [],
+      "evidence": "research/0x19278d0.c"
+    },
+    "Mirror.ObjectDestroyMessage_26376428": {
+      "fields": [],
+      "evidence": "research/0x19278ec.c"
+    },
+    "Mirror.ObjectHideMessage_26376460": {
+      "fields": [],
+      "evidence": "research/0x192790c.c"
+    },
+    "Mirror.EntityStateMessage_26376528": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x1927950.c"
+    },
+    "Mirror.NetworkPingMessage_26376636": {
+      "fields": [],
+      "evidence": "research/0x19279bc.c"
+    },
+    "Mirror.NetworkPongMessage_26376760": {
+      "fields": [],
+      "evidence": "research/0x1927a38.c"
+    },
+    "Mirror.Discovery.ServerRequest_26376836": {
+      "fields": [],
+      "evidence": "research/0x1927a84.c"
+    },
+    "Mirror.Discovery.ServerResponse_26376900": {
+      "fields": [
+        [
+          "Uri",
+          "uri"
+        ],
+        [
+          "VarLong",
+          "serverId"
+        ]
+      ],
+      "evidence": "research/0x1927ac4.c"
+    },
+    "Mirror.TimeSnapshotMessage_26774060": {
+      "fields": [],
+      "evidence": "research/0x1988a2c.c"
+    },
+    "Mirror.ReadyMessage_26774072": {
+      "fields": [],
+      "evidence": "research/0x1988a38.c"
+    },
+    "Mirror.NotReadyMessage_26774084": {
+      "fields": [],
+      "evidence": "research/0x1988a44.c"
+    },
+    "Mirror.AddPlayerMessage_26774096": {
+      "fields": [],
+      "evidence": "research/0x1988a50.c"
+    },
+    "Mirror.SceneMessage_26774188": {
+      "fields": [],
+      "evidence": "research/0x1988aac.c"
+    },
+    "Mirror.SceneOperation_26774252": {
+      "fields": [],
+      "evidence": "research/0x1988aec.c"
+    },
+    "Mirror.CommandMessage_26774372": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x1988b64.c"
+    },
+    "Mirror.RpcMessage_26774568": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x1988c28.c"
+    },
+    "Mirror.SpawnMessage_26774960": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Bool",
+          "isLocalPlayer"
+        ],
+        [
+          "Bool",
+          "isOwner"
+        ],
+        [
+          "VarULong",
+          "sceneId"
+        ],
+        [
+          "VarUInt",
+          "assetId"
+        ],
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Quaternion",
+          "rotation"
+        ],
+        [
+          "Vector3",
+          "scale"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x1988db0.c"
+    },
+    "Mirror.ChangeOwnerMessage_26775228": {
+      "fields": [],
+      "evidence": "research/0x1988ebc.c"
+    },
+    "Mirror.ObjectSpawnStartedMessage_26775300": {
+      "fields": [],
+      "evidence": "research/0x1988f04.c"
+    },
+    "Mirror.ObjectSpawnFinishedMessage_26775312": {
+      "fields": [],
+      "evidence": "research/0x1988f10.c"
+    },
+    "Mirror.ObjectDestroyMessage_26775340": {
+      "fields": [],
+      "evidence": "research/0x1988f2c.c"
+    },
+    "Mirror.ObjectHideMessage_26775372": {
+      "fields": [],
+      "evidence": "research/0x1988f4c.c"
+    },
+    "Mirror.EntityStateMessage_26775440": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x1988f90.c"
+    },
+    "Mirror.NetworkPingMessage_26775548": {
+      "fields": [],
+      "evidence": "research/0x1988ffc.c"
+    },
+    "Mirror.NetworkPongMessage_26775672": {
+      "fields": [],
+      "evidence": "research/0x1989078.c"
+    },
+    "Mirror.Discovery.ServerRequest": {
+      "fields": [],
+      "evidence": "research/0x19890c4.c"
+    },
+    "Mirror.Discovery.ServerResponse": {
+      "fields": [
+        [
+          "Uri",
+          "uri"
+        ],
+        [
+          "VarLong",
+          "serverId"
+        ]
+      ],
+      "evidence": "research/0x1989104.c"
+    },
+    "Mirror.Examples.MultipleMatch.ServerMatchMessage": {
+      "fields": [
+        [
+          "Byte",
+          "serverMatchOperation"
+        ],
+        [
+          "Guid",
+          "matchId"
+        ]
+      ],
+      "evidence": "research/0x1989188.c"
+    },
+    "Mirror.Examples.MultipleMatch.ServerMatchOperation": {
+      "fields": [],
+      "evidence": "research/0x19891c0.c"
+    },
+    "Mirror.Examples.MultipleMatch.ClientMatchMessage": {
+      "fields": [
+        [
+          "Byte",
+          "clientMatchOperation"
+        ],
+        [
+          "Guid",
+          "matchId"
+        ]
+      ],
+      "evidence": "research/0x198939c.c"
+    },
+    "Mirror.Examples.MultipleMatch.ClientMatchOperation": {
+      "fields": [],
+      "evidence": "research/0x19893ec.c"
+    },
+    "Mirror.Examples.MultipleMatch.MatchInfo": {
+      "fields": [
+        [
+          "Guid",
+          "matchId"
+        ],
+        [
+          "Byte",
+          "players"
+        ],
+        [
+          "Byte",
+          "maxPlayers"
+        ]
+      ],
+      "evidence": "research/0x19894a4.c"
+    },
+    "Mirror.Examples.MultipleMatch.PlayerInfo": {
+      "fields": [
+        [
+          "VarInt",
+          "playerIndex"
+        ],
+        [
+          "Bool",
+          "ready"
+        ],
+        [
+          "Guid",
+          "matchId"
+        ]
+      ],
+      "evidence": "research/0x19894ec.c"
+    },
+    "Mirror.Examples.Chat.ChatAuthenticator_AuthRequestMessage": {
+      "fields": [],
+      "evidence": "research/0x198953c.c"
+    },
+    "Mirror.Examples.Chat.ChatAuthenticator_AuthResponseMessage": {
+      "fields": [],
+      "evidence": "research/0x1989580.c"
+    },
+    "Mirror.Examples.CharacterSelection.NetworkManagerCharacterSelection_CreateCharacterMessage": {
+      "fields": [
+        [
+          "String",
+          "playerName"
+        ],
+        [
+          "VarInt",
+          "characterNumber"
+        ],
+        [
+          "Color",
+          "characterColour"
+        ]
+      ],
+      "evidence": "research/0x1989610.c"
+    },
+    "Mirror.Examples.CharacterSelection.NetworkManagerCharacterSelection_ReplaceCharacterMessage": {
+      "fields": [],
+      "evidence": "research/0x1989688.c"
+    },
+    "Mirror.Examples.PickupsDropsChilds.EquippedItem": {
+      "fields": [],
+      "evidence": "research/0x19896ac.c"
+    },
+    "Mirror.Examples.MultipleMatch.MatchPlayerData": {
+      "fields": [],
+      "evidence": "research/0x1989714.c"
+    },
+    "Mirror.Examples.MultipleMatch.CellValue": {
+      "fields": [],
+      "evidence": "research/0x1989758.c"
+    },
+    "Mirror.TimeSnapshotMessage_26946304": {
+      "fields": [],
+      "evidence": "research/0x19b2b00.c"
+    },
+    "Mirror.ReadyMessage_26946316": {
+      "fields": [],
+      "evidence": "research/0x19b2b0c.c"
+    },
+    "Mirror.NotReadyMessage_26946328": {
+      "fields": [],
+      "evidence": "research/0x19b2b18.c"
+    },
+    "Mirror.AddPlayerMessage_26946340": {
+      "fields": [],
+      "evidence": "research/0x19b2b24.c"
+    },
+    "Mirror.SceneMessage_26946432": {
+      "fields": [],
+      "evidence": "research/0x19b2b80.c"
+    },
+    "Mirror.SceneOperation_26946484": {
+      "fields": [],
+      "evidence": "research/0x19b2bb4.c"
+    },
+    "Mirror.CommandMessage_26946600": {
+      "fields": [
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x19b2c28.c"
+    },
+    "Mirror.RpcMessage_26946780": {
+      "fields": [
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x19b2cdc.c"
+    },
+    "Mirror.SpawnMessage_26947156": {
+      "fields": [
+        [
+          "Bool",
+          "isLocalPlayer"
+        ],
+        [
+          "Bool",
+          "isOwner"
+        ],
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Quaternion",
+          "rotation"
+        ],
+        [
+          "Vector3",
+          "scale"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x19b2e54.c"
+    },
+    "Mirror.ChangeOwnerMessage_26947388": {
+      "fields": [],
+      "evidence": "research/0x19b2f3c.c"
+    },
+    "Mirror.ObjectSpawnStartedMessage_26947452": {
+      "fields": [],
+      "evidence": "research/0x19b2f7c.c"
+    },
+    "Mirror.ObjectSpawnFinishedMessage_26947464": {
+      "fields": [],
+      "evidence": "research/0x19b2f88.c"
+    },
+    "Mirror.ObjectDestroyMessage_26947492": {
+      "fields": [],
+      "evidence": "research/0x19b2fa4.c"
+    },
+    "Mirror.ObjectHideMessage_26947524": {
+      "fields": [],
+      "evidence": "research/0x19b2fc4.c"
+    },
+    "Mirror.EntityStateMessage_26947592": {
+      "fields": [
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0x19b3008.c"
+    },
+    "Mirror.NetworkPingMessage_26947692": {
+      "fields": [],
+      "evidence": "research/0x19b306c.c"
+    },
+    "Mirror.NetworkPongMessage_26947808": {
+      "fields": [],
+      "evidence": "research/0x19b30e0.c"
+    },
+    "Mirror.TimeSnapshotMessage": {
+      "fields": [],
+      "evidence": "research/0xd4ae58.c"
+    },
+    "Mirror.ReadyMessage": {
+      "fields": [],
+      "evidence": "research/0xd4ae64.c"
+    },
+    "Mirror.NotReadyMessage": {
+      "fields": [],
+      "evidence": "research/0xd4ae70.c"
+    },
+    "Mirror.AddPlayerMessage": {
+      "fields": [],
+      "evidence": "research/0xd4ae7c.c"
+    },
+    "Mirror.SceneMessage": {
+      "fields": [],
+      "evidence": "research/0xd4aed8.c"
+    },
+    "Mirror.SceneOperation": {
+      "fields": [],
+      "evidence": "research/0xd4af18.c"
+    },
+    "Mirror.CommandMessage": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0xd4af90.c"
+    },
+    "Mirror.RpcMessage": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Byte",
+          "componentIndex"
+        ],
+        [
+          "UShort",
+          "functionHash"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0xd4b054.c"
+    },
+    "Mirror.SpawnMessage": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "Bool",
+          "isLocalPlayer"
+        ],
+        [
+          "Bool",
+          "isOwner"
+        ],
+        [
+          "VarULong",
+          "sceneId"
+        ],
+        [
+          "VarUInt",
+          "assetId"
+        ],
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Quaternion",
+          "rotation"
+        ],
+        [
+          "Vector3",
+          "scale"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0xd4b1dc.c"
+    },
+    "Mirror.ChangeOwnerMessage": {
+      "fields": [],
+      "evidence": "research/0xd4b2e8.c"
+    },
+    "Mirror.ObjectSpawnStartedMessage": {
+      "fields": [],
+      "evidence": "research/0xd4b330.c"
+    },
+    "Mirror.ObjectSpawnFinishedMessage": {
+      "fields": [],
+      "evidence": "research/0xd4b33c.c"
+    },
+    "Mirror.ObjectDestroyMessage": {
+      "fields": [],
+      "evidence": "research/0xd4b358.c"
+    },
+    "Mirror.ObjectHideMessage": {
+      "fields": [],
+      "evidence": "research/0xd4b378.c"
+    },
+    "Mirror.EntityStateMessage": {
+      "fields": [
+        [
+          "VarUInt",
+          "netId"
+        ],
+        [
+          "ArraySegmentAndSize",
+          "payload"
+        ]
+      ],
+      "evidence": "research/0xd4b3bc.c"
+    },
+    "Mirror.NetworkPingMessage": {
+      "fields": [],
+      "evidence": "research/0xd4b428.c"
+    },
+    "Mirror.NetworkPongMessage": {
+      "fields": [],
+      "evidence": "research/0xd4b4a4.c"
+    },
+    "LoginMsg": {
+      "fields": [
+        [
+          "String",
+          "account"
+        ],
+        [
+          "String",
+          "ticket"
+        ],
+        [
+          "VarInt",
+          "version"
+        ]
+      ],
+      "evidence": "research/0xd4b53c.c"
+    },
+    "CharacterSelectMsg": {
+      "fields": [],
+      "evidence": "research/0xd4b598.c"
+    },
+    "CharacterDeleteMsg": {
+      "fields": [],
+      "evidence": "research/0xd4b5b8.c"
+    },
+    "ErrorMsg": {
+      "fields": [],
+      "evidence": "research/0xd4b5f8.c"
+    },
+    "LoginSuccessMsg": {
+      "fields": [],
+      "evidence": "research/0xd4b630.c"
+    },
+    "CharactersAvailableMsg": {
+      "fields": [],
+      "evidence": "research/0xd4b6b8.c"
+    },
+    "CharactersAvailableMsg_CharacterPreview": {
+      "fields": [],
+      "evidence": "research/0xd4b714.c"
+    },
+    "CarMove": {
+      "fields": [
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Quaternion",
+          "rotation"
+        ],
+        [
+          "Float",
+          "accel"
+        ],
+        [
+          "Float",
+          "brake"
+        ],
+        [
+          "Float",
+          "steer"
+        ]
+      ],
+      "evidence": "research/0xd4b7e4.c"
+    },
+    "HeliMove": {
+      "fields": [
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Quaternion",
+          "rotation"
+        ],
+        [
+          "Vector3",
+          "velocity"
+        ],
+        [
+          "Float",
+          "engineForce"
+        ]
+      ],
+      "evidence": "research/0xd4b900.c"
+    },
+    "Oxide.Move": {
+      "fields": [
+        [
+          "Byte",
+          "state"
+        ],
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Vector3",
+          "direction"
+        ],
+        [
+          "Vector3",
+          "velocity"
+        ],
+        [
+          "Float",
+          "yRotation"
+        ]
+      ],
+      "evidence": "research/0xd4ba0c.c"
+    },
+    "Oxide.MoveState": {
+      "fields": [],
+      "evidence": "research/0xd4ba7c.c"
+    },
+    "Oxide.CustomCharacterController_MoveData": {
+      "fields": [
+        [
+          "Byte",
+          "state"
+        ],
+        [
+          "Vector3",
+          "position"
+        ],
+        [
+          "Vector3",
+          "direction"
+        ],
+        [
+          "Vector3",
+          "velocity"
+        ],
+        [
+          "Float",
+          "yRotation"
+        ]
+      ],
+      "evidence": "research/0xd4bb54.c"
+    },
+    "Oxide.QueueItem": {
+      "fields": [
+        [
+          "String",
+          "m_Result"
+        ],
+        [
+          "VarInt",
+          "m_Amount"
+        ],
+        [
+          "VarInt",
+          "m_Skin"
+        ],
+        [
+          "VarInt",
+          "m_RemainedTime"
+        ]
+      ],
+      "evidence": "research/0xd4bed4.c"
+    },
+    "Oxide.EquipPiece": {
+      "fields": [],
+      "evidence": "research/0xd4bf64.c"
+    },
+    "System.Object": {
+      "fields": [],
+      "evidence": "research/0xd4c130.c"
+    }
+  }
+}

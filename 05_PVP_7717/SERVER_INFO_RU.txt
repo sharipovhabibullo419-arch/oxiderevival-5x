@@ -1,0 +1,10 @@
+[GLOBAL] REVOKED PVP
+
+Папка: 05_PVP_7717
+Порт: 7717
+Версия клиента: 369744028
+Рейты: 1x (server_rates.json -> gather)
+Античит: full
+Раздельные мир, инвентарь, лог и сохранения.
+Общая БД проходок: ../telegram_grants.sqlite3 (либо ../00_SHARED_ACCESS/telegram_grants.sqlite3).
+Запуск: bash START_SERVER.sh

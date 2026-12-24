@@ -1,0 +1,1642 @@
+{
+  "items": {
+    "log": {
+      "id": 0,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "plank": {
+      "id": 1,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {
+        "log": 1
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "stick": {
+      "id": 2,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {
+        "log": 1
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "coal": {
+      "id": 3,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "stone": {
+      "id": 4,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 5,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "metal.ore": {
+      "id": 5,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "metal.fragment": {
+      "id": 6,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 0,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "sulfur.ore": {
+      "id": 7,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 8,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "sulfur": {
+      "id": 8,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 8,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "gun.powder": {
+      "id": 9,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 3,
+      "requirements": {
+        "coal": 1,
+        "sulfur": 1
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "cloth": {
+      "id": 10,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 8,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "leather": {
+      "id": 11,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 8,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "bone": {
+      "id": 12,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 8,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "scrap": {
+      "id": 13,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 8,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "fat.animal": {
+      "id": 14,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 8,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "fuel.bottle": {
+      "id": 15,
+      "stack": 100,
+      "category": "Resource",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 3,
+      "requirements": {
+        "fat.animal": 2,
+        "cloth": 1
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "tarp": {
+      "id": 16,
+      "stack": 100,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 3,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "hq.metal.ore": {
+      "id": 17,
+      "stack": 1000,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 3,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "hq.metal": {
+      "id": 18,
+      "stack": 100,
+      "category": "Resource",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 3,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "raw.meat": {
+      "id": 19,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "cooked.meat": {
+      "id": 20,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "rotten.meat": {
+      "id": 21,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "water.bottle": {
+      "id": 22,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "blueberries": {
+      "id": 23,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "pumpkin": {
+      "id": 24,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "candy.cane": {
+      "id": 25,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "halloween.candy": {
+      "id": 26,
+      "stack": 100,
+      "category": "Consumable",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 1,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "campfire": {
+      "id": 27,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 15,
+      "requirements": {
+        "stone": 25
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "storage.box": {
+      "id": 28,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 10,
+        "metal.fragment": 5
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "furnace": {
+      "id": 29,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "stone": 50
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "anvil": {
+      "id": 30,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "metal.fragment": 30
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "sleeping.bag": {
+      "id": 31,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "cloth": 15
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "wooden.door": {
+      "id": 32,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 10
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "cupboard.tool": {
+      "id": 33,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "log": 100
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "ceiling.light": {
+      "id": 34,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "metal.fragment": 10
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "door.metal": {
+      "id": 35,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 10,
+        "metal.fragment": 15
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "door.armored": {
+      "id": 36,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "hq.metal": 10
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "workbench": {
+      "id": 37,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "log": 100,
+        "scrap": 50
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "candles": {
+      "id": 38,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "log": 10,
+        "cloth": 5
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "turret": {
+      "id": 39,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "scrap": 20,
+        "hq.metal": 5
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "guntrap": {
+      "id": 40,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "log": 50,
+        "metal.fragment": 25,
+        "scrap": 10
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "cauldron": {
+      "id": 41,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 15,
+      "requirements": {
+        "metal.fragment": 30
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "vending.machine": {
+      "id": 42,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "hq.metal": 10,
+        "scrap": 100
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "mining.quarry": {
+      "id": 43,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "log": 500,
+        "hq.metal": 20,
+        "scrap": 100
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "storage.box.large": {
+      "id": 44,
+      "stack": 1,
+      "category": "Interactable",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 30,
+        "metal.fragment": 20
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "high.wooden.wall": {
+      "id": 45,
+      "stack": 10,
+      "category": "Construction",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "log": 100
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "high.wooden.gates": {
+      "id": 46,
+      "stack": 5,
+      "category": "Construction",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "log": 150
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "keylock": {
+      "id": 47,
+      "stack": 5,
+      "category": "Construction",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 15,
+      "requirements": {
+        "log": 5
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "codelock": {
+      "id": 48,
+      "stack": 5,
+      "category": "Construction",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "metal.fragment": 10
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "window.wood": {
+      "id": 49,
+      "stack": 1,
+      "category": "Construction",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 10
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "axe": {
+      "id": 50,
+      "stack": 1,
+      "category": "Tool",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "stick": 20,
+        "metal.fragment": 10
+      },
+      "durability": 256.0,
+      "ammo": -1
+    },
+    "stone.hatchet": {
+      "id": 51,
+      "stack": 1,
+      "category": "Tool",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 20,
+      "requirements": {
+        "stick": 10
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "pickaxe": {
+      "id": 52,
+      "stack": 1,
+      "category": "Tool",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "stick": 20,
+        "metal.fragment": 10
+      },
+      "durability": 256.0,
+      "ammo": -1
+    },
+    "torch": {
+      "id": 53,
+      "stack": 1,
+      "category": "Tool",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "stick": 10,
+        "cloth": 5
+      },
+      "durability": 300.0,
+      "ammo": -1
+    },
+    "building.hammer": {
+      "id": 54,
+      "stack": 1,
+      "category": "Tool",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "stick": 20
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "wooden.spear": {
+      "id": 55,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "stick": 10
+      },
+      "durability": 16.0,
+      "ammo": -1
+    },
+    "iron.spear": {
+      "id": 56,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "stick": 10,
+        "metal.fragment": 5
+      },
+      "durability": 24.0,
+      "ammo": -1
+    },
+    "bone.club": {
+      "id": 57,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 25,
+      "requirements": {
+        "bone": 1,
+        "cloth": 5
+      },
+      "durability": 64.0,
+      "ammo": -1
+    },
+    "wooden.bow": {
+      "id": 58,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "stick": 20,
+        "cloth": 15
+      },
+      "durability": 72.0,
+      "ammo": 0
+    },
+    "assault.rifle": {
+      "id": 59,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "plank": 5,
+        "metal.fragment": 25,
+        "cloth": 10
+      },
+      "durability": 256.0,
+      "ammo": 0
+    },
+    "revolver": {
+      "id": 60,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "metal.fragment": 25
+      },
+      "durability": 64.0,
+      "ammo": 0
+    },
+    "shotgun": {
+      "id": 61,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "plank": 5,
+        "metal.fragment": 20
+      },
+      "durability": 48.0,
+      "ammo": 0
+    },
+    "hunting.rifle": {
+      "id": 62,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "plank": 5,
+        "metal.fragment": 40
+      },
+      "durability": 128.0,
+      "ammo": 0
+    },
+    "rocket.launcher": {
+      "id": 63,
+      "stack": 1,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "cloth": 10,
+        "hq.metal": 10
+      },
+      "durability": 128.0,
+      "ammo": 0
+    },
+    "explosive.charge": {
+      "id": 64,
+      "stack": 10,
+      "category": "Weapon",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "gun.powder": 200,
+        "hq.metal": 10
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "arrow": {
+      "id": 65,
+      "stack": 100,
+      "category": "Ammunition",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 5,
+      "requirements": {
+        "stick": 1,
+        "stone": 1
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "556.bullet": {
+      "id": 66,
+      "stack": 100,
+      "category": "Ammunition",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 5,
+      "requirements": {
+        "gun.powder": 1,
+        "metal.fragment": 1
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "44.bullet": {
+      "id": 67,
+      "stack": 100,
+      "category": "Ammunition",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 12,
+      "requirements": {
+        "gun.powder": 2,
+        "metal.fragment": 2
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "shell": {
+      "id": 68,
+      "stack": 100,
+      "category": "Ammunition",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 15,
+      "requirements": {
+        "gun.powder": 2,
+        "metal.fragment": 3
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "rocket": {
+      "id": 69,
+      "stack": 10,
+      "category": "Ammunition",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 10,
+      "requirements": {
+        "gun.powder": 100,
+        "hq.metal": 5
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "wooden.helmet": {
+      "id": 70,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 10,
+        "cloth": 5
+      },
+      "durability": 64.0,
+      "ammo": -1
+    },
+    "bone.helmet": {
+      "id": 71,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "bone": 10
+      },
+      "durability": 96.0,
+      "ammo": -1
+    },
+    "leather.helmet": {
+      "id": 72,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "leather": 10
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "santa.hat": {
+      "id": 73,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "cloth": 10
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "pumpkin.head": {
+      "id": 74,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "pumpkin": 1
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "metal.helmet": {
+      "id": 75,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "metal.fragment": 20
+      },
+      "durability": 160.0,
+      "ammo": -1
+    },
+    "witch.hat": {
+      "id": 76,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "cloth": 10
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "elf.hat": {
+      "id": 77,
+      "stack": 1,
+      "category": "Head Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "cloth": 10
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "wood.chestplate": {
+      "id": 78,
+      "stack": 1,
+      "category": "Torso Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "plank": 30,
+        "cloth": 10
+      },
+      "durability": 64.0,
+      "ammo": -1
+    },
+    "bone.chestplate": {
+      "id": 79,
+      "stack": 1,
+      "category": "Torso Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "bone": 30,
+        "cloth": 10
+      },
+      "durability": 96.0,
+      "ammo": -1
+    },
+    "leather.chestplate": {
+      "id": 80,
+      "stack": 1,
+      "category": "Torso Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "leather": 30
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "metal.chestplate": {
+      "id": 81,
+      "stack": 1,
+      "category": "Torso Equipment",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "hq.metal": 5
+      },
+      "durability": 160.0,
+      "ammo": -1
+    },
+    "wooden.leggings": {
+      "id": 82,
+      "stack": 1,
+      "category": "Legs Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "plank": 20,
+        "cloth": 10
+      },
+      "durability": 64.0,
+      "ammo": -1
+    },
+    "bone.leggings": {
+      "id": 83,
+      "stack": 1,
+      "category": "Legs Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "bone": 15,
+        "cloth": 5
+      },
+      "durability": 96.0,
+      "ammo": -1
+    },
+    "leather.leggings": {
+      "id": 84,
+      "stack": 1,
+      "category": "Legs Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "leather": 20
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "metal.leggings": {
+      "id": 85,
+      "stack": 1,
+      "category": "Legs Equipment",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 45,
+      "requirements": {
+        "metal.fragment": 40
+      },
+      "durability": 160.0,
+      "ammo": -1
+    },
+    "wooden.sandals": {
+      "id": 86,
+      "stack": 1,
+      "category": "Feet Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 15,
+        "cloth": 10
+      },
+      "durability": 64.0,
+      "ammo": -1
+    },
+    "leather.boots": {
+      "id": 87,
+      "stack": 1,
+      "category": "Feet Equipment",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "leather": 15
+      },
+      "durability": 96.0,
+      "ammo": -1
+    },
+    "metal.boots": {
+      "id": 88,
+      "stack": 1,
+      "category": "Feet Equipment",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "metal.fragment": 15
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "building.plan": {
+      "id": 89,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "plank": 5
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "snowman": {
+      "id": 90,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "cloth": 10,
+        "stick": 2
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "christmas.lights": {
+      "id": 91,
+      "stack": 10,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "metal.fragment": 10
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "fireworks": {
+      "id": 92,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "metal.fragment": 30
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "buggy": {
+      "id": 93,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 60,
+      "requirements": {
+        "metal.fragment": 200,
+        "scrap": 100
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "copter": {
+      "id": 94,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 60,
+      "requirements": {
+        "metal.fragment": 150,
+        "scrap": 80
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "scarecrow": {
+      "id": 95,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 60,
+      "requirements": {
+        "log": 10,
+        "cloth": 30
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "bandage": {
+      "id": 96,
+      "stack": 100,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": false,
+      "duration": 5,
+      "requirements": {
+        "cloth": 5
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "medkit": {
+      "id": 97,
+      "stack": 10,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 30,
+      "requirements": {
+        "cloth": 15,
+        "metal.fragment": 10,
+        "fuel.bottle": 10
+      },
+      "durability": -1,
+      "ammo": -1
+    },
+    "christmas.tree": {
+      "id": 98,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "log": 30,
+        "metal.fragment": 10
+      },
+      "durability": 1.0,
+      "ammo": -1
+    },
+    "hazmat": {
+      "id": 99,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": true,
+      "store": false,
+      "duration": 60,
+      "requirements": {
+        "cloth": 30,
+        "tarp": 10,
+        "hq.metal": 5
+      },
+      "durability": 128.0,
+      "ammo": -1
+    },
+    "antiradpills": {
+      "id": 100,
+      "stack": 10,
+      "category": "Other",
+      "craftable": false,
+      "blueprint": false,
+      "store": false,
+      "duration": 60,
+      "requirements": {},
+      "durability": -1,
+      "ammo": -1
+    },
+    "snow.machine": {
+      "id": 101,
+      "stack": 1,
+      "category": "Other",
+      "craftable": true,
+      "blueprint": false,
+      "store": true,
+      "duration": 30,
+      "requirements": {
+        "metal.fragment": 50
+      },
+      "durability": 1.0,
+      "ammo": -1
+    }
+  },
+  "research": {
+    "metal.helmet": {
+      "cost": 100,
+      "level": 10,
+      "parents": [
+        "pickaxe",
+        "metal.chestplate"
+      ]
+    },
+    "metal.leggings": {
+      "cost": 100,
+      "level": 10,
+      "parents": [
+        "metal.chestplate",
+        "metal.boots"
+      ]
+    },
+    "hunting.rifle": {
+      "cost": 300,
+      "level": 12,
+      "parents": [
+        "assault.rifle"
+      ]
+    },
+    "revolver": {
+      "cost": 100,
+      "level": 7,
+      "parents": [
+        "pickaxe"
+      ]
+    },
+    "door.metal": {
+      "cost": 100,
+      "level": 5,
+      "parents": [
+        "ceiling.light"
+      ]
+    },
+    "shotgun": {
+      "cost": 150,
+      "level": 8,
+      "parents": [
+        "revolver"
+      ]
+    },
+    "rocket.launcher": {
+      "cost": 500,
+      "level": 15,
+      "parents": [
+        "hunting.rifle"
+      ]
+    },
+    "shell": {
+      "cost": 75,
+      "level": 8,
+      "parents": [
+        "shotgun"
+      ]
+    },
+    "metal.chestplate": {
+      "cost": 100,
+      "level": 10,
+      "parents": [
+        "metal.helmet",
+        "metal.leggings"
+      ]
+    },
+    "pickaxe": {
+      "cost": 50,
+      "level": 2,
+      "parents": [
+        "building.hammer"
+      ]
+    },
+    "guntrap": {
+      "cost": 150,
+      "level": 9,
+      "parents": [
+        "shotgun"
+      ]
+    },
+    "high.wooden.gates": {
+      "cost": 200,
+      "level": 5,
+      "parents": [
+        "high.wooden.wall"
+      ]
+    },
+    "hazmat": {
+      "cost": 150,
+      "level": 4,
+      "parents": [
+        "building.hammer"
+      ]
+    },
+    "metal.boots": {
+      "cost": 100,
+      "level": 10,
+      "parents": [
+        "metal.leggings"
+      ]
+    },
+    "explosive.charge": {
+      "cost": 500,
+      "level": 18,
+      "parents": [
+        "rocket.launcher"
+      ]
+    },
+    "ceiling.light": {
+      "cost": 50,
+      "level": 3,
+      "parents": [
+        "pickaxe"
+      ]
+    },
+    "door.armored": {
+      "cost": 500,
+      "level": 10,
+      "parents": [
+        "door.metal"
+      ]
+    },
+    "44.bullet": {
+      "cost": 50,
+      "level": 7,
+      "parents": [
+        "revolver"
+      ]
+    },
+    "rocket": {
+      "cost": 200,
+      "level": 15,
+      "parents": [
+        "rocket.launcher"
+      ]
+    },
+    "high.wooden.wall": {
+      "cost": 200,
+      "level": 5,
+      "parents": [
+        "axe"
+      ]
+    },
+    "556.bullet": {
+      "cost": 100,
+      "level": 10,
+      "parents": [
+        "assault.rifle"
+      ]
+    },
+    "building.hammer": {
+      "cost": 50,
+      "level": 1,
+      "parents": []
+    },
+    "axe": {
+      "cost": 50,
+      "level": 2,
+      "parents": [
+        "building.hammer"
+      ]
+    },
+    "assault.rifle": {
+      "cost": 200,
+      "level": 10,
+      "parents": [
+        "shotgun"
+      ]
+    },
+    "medkit": {
+      "cost": 50,
+      "level": 3,
+      "parents": [
+        "building.hammer"
+      ]
+    },
+    "vending.machine": {
+      "cost": 200,
+      "level": 10,
+      "parents": [
+        "pickaxe"
+      ]
+    }
+  },
+  "tools": {
+    "stone.hatchet": {
+      "damage": 10.0,
+      "efficiency": 0.4,
+      "cooldown": 1.0
+    },
+    "axe": {
+      "damage": 15.0,
+      "efficiency": 0.8,
+      "cooldown": 0.75
+    },
+    "pickaxe": {
+      "damage": 20.0,
+      "efficiency": 0.8,
+      "cooldown": 0.75
+    },
+    "bone.club": {
+      "damage": 10.0,
+      "efficiency": 0,
+      "cooldown": 0.6
+    },
+    "building.hammer": {
+      "damage": 0.0,
+      "efficiency": 0,
+      "cooldown": 0.6
+    }
+  },
+  "provenance": "Recipes, defaults, tools and research: exported client assets. Harvest amounts: local configurable approximation; original server balance unavailable."
+}

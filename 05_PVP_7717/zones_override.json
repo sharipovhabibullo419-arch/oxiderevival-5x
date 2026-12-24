@@ -1,0 +1,83 @@
+[
+ {
+  "name": "m4",
+  "kind": "town",
+  "center": [
+   -262.8,
+   -2.4
+  ],
+  "radius": 90.0
+ },
+ {
+  "name": "m5",
+  "kind": "radtown",
+  "center": [
+   1011.8,
+   414.2
+  ],
+  "radius": 20.0
+ },
+ {
+  "name": "m6",
+  "kind": "town",
+  "center": [
+   948.1,
+   374.5
+  ],
+  "radius": 100.0
+ },
+ {
+  "name": "m7",
+  "kind": "gas",
+  "center": [
+   479.4,
+   586.1
+  ],
+  "radius": 10.0
+ },
+ {
+  "name": "m9",
+  "kind": "gas",
+  "center": [
+   -652.5,
+   431.9
+  ],
+  "radius": 8.0
+ },
+ {
+  "name": "m11",
+  "kind": "gas",
+  "center": [
+   69.8,
+   -763.8
+  ],
+  "radius": 8.0
+ },
+ {
+  "name": "m12",
+  "kind": "town",
+  "center": [
+   993.6,
+   491.3
+  ],
+  "radius": 5.0
+ },
+ {
+  "name": "m13",
+  "kind": "town",
+  "center": [
+   990.0,
+   485.9
+  ],
+  "radius": 5.0
+ },
+ {
+  "name": "m14",
+  "kind": "town",
+  "center": [
+   383.8,
+   177.9
+  ],
+  "radius": 5.0
+ }
+]
