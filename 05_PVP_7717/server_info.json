@@ -1,0 +1,11 @@
+{
+  "mode_id": "pvp",
+  "name": "[GLOBAL] REVOKED PVP",
+  "port": 7717,
+  "client_version": 369744028,
+  "rate": 1,
+  "anticheat_mode": "full",
+  "unlocks": "locked",
+  "fun_coins": null,
+  "pvp": true
+}

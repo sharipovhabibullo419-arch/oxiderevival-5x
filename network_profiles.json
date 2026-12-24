@@ -1,12 +1,12 @@
 {
-  "public_ip": "127.0.0.1",
+  "public_ip": "92.5.239.174",
   "shared_db": "telegram_grants.sqlite3",
   "server_list_ttl_seconds": 90,
   "modes": [
     {
       "id": "survival_1x",
       "port": 7778,
-      "name": "OxideRevival 5X",
+      "name": "[GLOBAL] REVOKED SURVIVAL 1X",
       "rate": 1,
       "anticheat_mode": "full",
       "client_version": 369744028,
@@ -17,7 +17,7 @@
     {
       "id": "survival_3x",
       "port": 7777,
-      "name": "OxideRevival 5X · HVH",
+      "name": "[GLOBAL] REVOKED SURVIVAL 3X [HVH]",
       "rate": 3,
       "anticheat_mode": "movement",
       "client_version": 1337,
@@ -28,7 +28,7 @@
     {
       "id": "fun_clean",
       "port": 7779,
-      "name": "OxideRevival 5X · FUN",
+      "name": "[GLOBAL] REVOKED FUN [AC]",
       "rate": 1,
       "anticheat_mode": "full",
       "client_version": 369744028,
@@ -39,7 +39,7 @@
     {
       "id": "fun_hvh",
       "port": 7771,
-      "name": "OxideRevival 5X · FUN HVH",
+      "name": "[GLOBAL] REVOKED FUN HVH",
       "rate": 1,
       "anticheat_mode": "movement",
       "client_version": 1337,
@@ -50,7 +50,7 @@
     {
       "id": "pvp",
       "port": 7717,
-      "name": "OxideRevival 5X · PVP",
+      "name": "[GLOBAL] REVOKED PVP",
       "rate": 1,
       "anticheat_mode": "full",
       "client_version": 369744028,

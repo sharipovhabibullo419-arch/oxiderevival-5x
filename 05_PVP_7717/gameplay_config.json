@@ -1,0 +1,6 @@
+{
+  "tree_base_yield_per_damage": 1.0,
+  "tree_finish_bonus": 0,
+  "tool_wear_per_hit": 0.5,
+  "description": "Local balance approximation. Yield = actual damage * tool efficiency * base yield; fractional yields accumulate. These amounts were not recovered from the original server."
+}

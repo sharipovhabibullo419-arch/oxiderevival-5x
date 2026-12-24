@@ -6,11 +6,11 @@ from __future__ import annotations
 import os
 
 PROFILES = {
-    'survival_1x': {'id':'survival_1x', 'name':'OxideRevival 5X', 'port':7778, 'rate':1, 'anticheat':True, 'client_version':20261219, 'ac_mode':'full', 'fun':False, 'pvp':False},
-    'survival_3x': {'id':'survival_3x', 'name':'OxideRevival 5X · HVH', 'port':7777, 'rate':3, 'anticheat':True, 'client_version':1337, 'ac_mode':'movement', 'fun':False, 'pvp':False},
-    'fun_clean': {'id':'fun_clean', 'name':'OxideRevival 5X · FUN', 'port':7779, 'rate':1, 'anticheat':True, 'client_version':369744028, 'ac_mode':'full', 'fun':True, 'pvp':False},
-    'fun_hvh': {'id':'fun_hvh', 'name':'OxideRevival 5X · FUN HVH', 'port':7771, 'rate':1, 'anticheat':True, 'client_version':1337, 'ac_mode':'movement', 'fun':True, 'pvp':False},
-    'pvp': {'id':'pvp', 'name':'OxideRevival 5X · PVP', 'port':7717, 'rate':1, 'anticheat':True, 'client_version':369744028, 'ac_mode':'full', 'fun':False, 'pvp':True},
+    'survival_1x': {'id':'survival_1x', 'name':'[GLOBAL] REVOKED SURVIVAL 1X', 'port':7778, 'rate':1, 'anticheat':True, 'client_version':369744028, 'ac_mode':'full', 'fun':False, 'pvp':False},
+    'survival_3x': {'id':'survival_3x', 'name':'[GLOBAL] REVOKED SURVIVAL 3X [HVH]', 'port':7777, 'rate':3, 'anticheat':True, 'client_version':1337, 'ac_mode':'movement', 'fun':False, 'pvp':False},
+    'fun_clean': {'id':'fun_clean', 'name':'[GLOBAL] REVOKED FUN [AC]', 'port':7779, 'rate':1, 'anticheat':True, 'client_version':369744028, 'ac_mode':'full', 'fun':True, 'pvp':False},
+    'fun_hvh': {'id':'fun_hvh', 'name':'[GLOBAL] REVOKED FUN HVH', 'port':7771, 'rate':1, 'anticheat':True, 'client_version':1337, 'ac_mode':'movement', 'fun':True, 'pvp':False},
+    'pvp': {'id':'pvp', 'name':'[GLOBAL] REVOKED PVP', 'port':7717, 'rate':1, 'anticheat':True, 'client_version':369744028, 'ac_mode':'full', 'fun':False, 'pvp':True},
 }
 
 
