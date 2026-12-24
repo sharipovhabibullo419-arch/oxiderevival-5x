@@ -1528,7 +1528,7 @@ class SrvPart3:
                 session.send(raw)
 
     async def accept(self, reader, writer):
-        # Optional Telegram-managed account allowlist. PlayFab account IDs are
+        # Optional account allowlist. PlayFab account IDs are
         # checked after authentication, in Session, because they are not known
         # at TCP accept time.
         sock = writer.get_extra_info('socket')
@@ -1879,7 +1879,7 @@ class SrvPart3:
         hunter_task = asyncio.create_task(self.hunter_event_loop(), name='hunter-event')
         from paid_access import monitor as private_pass_monitor
         pass_task = asyncio.create_task(private_pass_monitor(self), name='private-pass-monitor')
-        # Key activation is independent of Telegram polling; expose it only on
+        # Key activation runs independently; expose it only on
         # the primary instance, and share the grants database with SECOND.
         pass_api = None
         if os.environ.get('REVOKED_SECONDARY','0') != '1':
@@ -1890,17 +1890,7 @@ class SrvPart3:
                 LOG.exception('REVOKED PASS API failed to start')
         # Cases are disabled. Preserve historical rows but stop recurring grants.
         cases_task = None
-        tg_task = None
-        from telegram_bridge import worker as _tg_bridge_worker
-        tg_bridge_task = asyncio.create_task(_tg_bridge_worker(self, 'pvp'), name='telegram-bridge-pvp')
-        tg_web = None
-        if (os.environ.get('REVOKED_TELEGRAM_ENABLED','1') != '0' and getattr(self, 'tg_store', None)
-                and (os.environ.get('TG_BOT_TOKEN') or os.environ.get('TELEGRAM_BOT_TOKEN'))):
-            from telegram_admin import telegram_loop
-            tg_task = asyncio.create_task(telegram_loop(self),name='telegram-integration')
-            # HTTP requests run in threads; every mutation of the game world is
-            # marshalled back onto the authoritative asyncio loop.
-            # Mini App removed: all player/admin actions are available in the bot.
+        # External bot/bridge intentionally NOT started on this PVP server.
         try:
             async with listener:
                 await listener.serve_forever()
@@ -1908,12 +1898,10 @@ class SrvPart3:
             if pass_api is not None:
                 await asyncio.to_thread(pass_api.shutdown)
                 pass_api.server_close()
-            if tg_web is not None:
-                await asyncio.to_thread(tg_web.stop)
-            for task in (snapshot_task, playfab_task, live_task, hunter_task, cases_task, tg_task, pass_task, tg_bridge_task, chat_state_task):
+            for task in (snapshot_task, playfab_task, live_task, hunter_task, cases_task, pass_task, chat_state_task):
                 if task:
                     task.cancel()
-            for task in (snapshot_task, playfab_task, live_task, hunter_task, cases_task, tg_task, pass_task, tg_bridge_task, chat_state_task):
+            for task in (snapshot_task, playfab_task, live_task, hunter_task, cases_task, pass_task, chat_state_task):
                 if task:
                     with contextlib.suppress(asyncio.CancelledError):
                         await task
